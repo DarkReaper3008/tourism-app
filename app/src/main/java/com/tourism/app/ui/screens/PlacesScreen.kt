@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -11,9 +12,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -63,7 +65,6 @@ fun PlacesScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Filter chips
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -78,7 +79,6 @@ fun PlacesScreen(
         }
         Spacer(Modifier.height(16.dp))
 
-        // Place cards
         filtered.forEach { place ->
             PlaceCard(
                 place = place,
@@ -91,7 +91,6 @@ fun PlacesScreen(
     }
 }
 
-/** Individual place card. */
 @Composable
 private fun PlaceCard(
     place: com.tourism.app.data.Place,
@@ -103,13 +102,13 @@ private fun PlaceCard(
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = CenterVertically
                 ) {
                     Column(
                         modifier = Modifier.weight(1f)
                     ) {
                         Row(
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalAlignment = CenterVertically
                         ) {
                             Text(place.emoji, fontSize = 14.sp)
                             Spacer(Modifier.width(6.dp))
@@ -122,7 +121,7 @@ private fun PlaceCard(
                     }
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text(place.price, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
                         Spacer(Modifier.height(8.dp))
@@ -138,20 +137,34 @@ private fun PlaceCard(
                 Spacer(Modifier.height(10.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     InfoPill(text = "Add to Itinerary", icon = "📅")
                     InfoPill(text = "Share", icon = "↗️")
                 }
             }
-        },
-        onClick = { /* no-op: tap does nothing extra beyond Add button */ }
-    )
+        }
+    }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)
+}
+
+@Composable
+private fun RatingRow(rating: Double, compact: Boolean = false) {
+    Row(
+        verticalAlignment = CenterVertically
+    ) {
+        Text("⭐", fontSize = if (compact) 10.sp else 12.sp)
+        Spacer(Modifier.width(3.dp))
+        Text(
+            text = "$rating",
+            fontSize = if (compact) 11.sp else 12.sp,
+            color = TextPrimary,
+            fontWeight = FontWeight.Medium
+        )
+    }
 }

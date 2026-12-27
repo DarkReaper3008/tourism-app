@@ -78,7 +78,6 @@ fun VerifyScreen(
         )
         Spacer(Modifier.height(24.dp))
 
-        // OTP input boxes
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -103,7 +102,6 @@ fun VerifyScreen(
         }
         Spacer(Modifier.height(20.dp))
 
-        // Resend OTP timer
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
@@ -125,7 +123,6 @@ fun VerifyScreen(
         )
         Spacer(Modifier.height(20.dp))
 
-        // Profile completion card
         TSCard(
             corner = 14,
             content = {
@@ -179,7 +176,6 @@ fun VerifyScreen(
     }
 }
 
-/** Checkbox row helper for VerifyScreen. */
 @Composable
 private fun CheckboxRow(
     label: String,
@@ -202,7 +198,6 @@ private fun CheckboxRow(
     }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

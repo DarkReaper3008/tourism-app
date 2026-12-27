@@ -4,17 +4,22 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -61,7 +66,6 @@ fun SafetyScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Mandatory disclaimer
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -78,7 +82,6 @@ fun SafetyScreen(
         }
         Spacer(Modifier.height(12.dp))
 
-        // Trip Profile summary card
         TSCard(
             corner = 14,
             content = {
@@ -87,7 +90,7 @@ fun SafetyScreen(
                     Spacer(Modifier.height(8.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         InfoPill(text = "Goa · 12 Oct - 15 Oct", icon = "📍")
                         Spacer(Modifier.width(8.dp))
@@ -100,7 +103,6 @@ fun SafetyScreen(
         )
         Spacer(Modifier.height(12.dp))
 
-        // Emergency Contact Hub
         SectionHeader(title = "Emergency Contact Hub")
         Spacer(Modifier.height(8.dp))
         DemoData.emergencyContacts.forEach { contact ->
@@ -109,14 +111,13 @@ fun SafetyScreen(
         }
         Spacer(Modifier.height(12.dp))
 
-        // Trusted Contact Sharing
         TSCard(
             corner = 14,
             content = {
                 Column {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text("👥", fontSize = 16.sp)
                         Spacer(Modifier.width(8.dp))
@@ -128,7 +129,7 @@ fun SafetyScreen(
                         Switch(
                             checked = trustedSharing,
                             onCheckedChange = { trustedSharing = it },
-                            colors = androidx.compose.material3.SwitchDefaults.colors(
+                            colors = SwitchDefaults.colors(
                                 checkedColor = ActionBlue,
                                 checkedThumbColor = Color.White,
                                 uncheckedColor = BorderSoft
@@ -140,18 +141,16 @@ fun SafetyScreen(
         )
         Spacer(Modifier.height(12.dp))
 
-        // Travel Document Vault
         SectionHeader(title = "Travel Document Vault")
         Spacer(Modifier.height(8.dp))
         DemoData.docChecklist.forEachIndexed { index, doc ->
-            DocRow(doc = doc, onCheckedChange: { checked ->
+            DocRow(doc = doc, onCheckedChange = { checked ->
                 // state handled in parent via DemoStateRepository
             })
             Spacer(Modifier.height(6.dp))
         }
         Spacer(Modifier.height(12.dp))
 
-        // Travel Alerts banner feed
         SectionHeader(title = "Travel Alerts")
         Spacer(Modifier.height(8.dp))
         AlertCard(
@@ -167,7 +166,6 @@ fun SafetyScreen(
         )
         Spacer(Modifier.height(12.dp))
 
-        // Assistance Directory
         SectionHeader(title = "Assistance Directory")
         Spacer(Modifier.height(8.dp))
         Row(
@@ -181,7 +179,6 @@ fun SafetyScreen(
         }
         Spacer(Modifier.height(12.dp))
 
-        // Emergency Checklist
         SectionHeader(title = "Emergency Checklist")
         Spacer(Modifier.height(8.dp))
         EmergencyChecklistItem(text = "Save emergency numbers to contacts", checked = true)
@@ -190,7 +187,6 @@ fun SafetyScreen(
         EmergencyChecklistItem(text = "Know nearest hospital location", checked = false)
         Spacer(Modifier.height(12.dp))
 
-        // Freemium plan teaser
         TSCard(
             corner = 14,
             content = {
@@ -199,7 +195,7 @@ fun SafetyScreen(
                     Spacer(Modifier.height(8.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Column {
                             Text("Free", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
@@ -234,7 +230,6 @@ fun SafetyScreen(
     }
 }
 
-/** Emergency contact row. */
 @Composable
 private fun EmergencyRow(contact: com.tourism.app.data.EmergencyContact) {
     TSCard(
@@ -242,39 +237,37 @@ private fun EmergencyRow(contact: com.tourism.app.data.EmergencyContact) {
         content = {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
+                verticalAlignment = CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Column {
                     Text(contact.name, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                     Text("${contact.relation} · ${contact.phone}", fontSize = 11.sp, color = TextSecondary)
                 }
-                Text("Call", fontSize = 12.sp, fontWeight = FontWeight.Medium, color = ActionBlue)
-                    .let { modifier ->
-                        androidx.compose.foundation.layout.Box(
-                            modifier = modifier
-                                .clickable { /* simulated call confirmation */ }
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                                .background(ActionBlueSoft)
-                                .clip(RoundedCornerShape(8.dp))
-                        } { Text("Call", fontSize = 11.sp, color = ActionBlue, fontWeight = FontWeight.Bold) }
-                    }
+                Box(
+                    modifier = Modifier
+                        .clickable { /* simulated call confirmation */ }
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                        .background(ActionBlueSoft)
+                        .clip(RoundedCornerShape(8.dp))
+                ) {
+                    Text("Call", fontSize = 11.sp, color = ActionBlue, fontWeight = FontWeight.Bold)
+                }
             }
         }
     )
 }
 
-/** Document checklist row. */
 @Composable
 private fun DocRow(doc: com.tourism.app.data.DocItem, onCheckedChange: (Boolean) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = CenterVertically
     ) {
-        androidx.compose.material3.Checkbox(
+        Checkbox(
             checked = doc.checked,
             onCheckedChange = onCheckedChange,
-            colors = androidx.compose.material3.CheckboxDefaults.colors(
+            colors = CheckboxDefaults.colors(
                 checkedColor = ActionBlue,
                 uncheckedColor = BorderSoft
             )
@@ -289,7 +282,6 @@ private fun DocRow(doc: com.tourism.app.data.DocItem, onCheckedChange: (Boolean)
     }
 }
 
-/** Alert card. */
 @Composable
 private fun AlertCard(title: String, message: String, type: String) {
     val accent = when (type) {
@@ -302,7 +294,7 @@ private fun AlertCard(title: String, message: String, type: String) {
         content = {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = CenterVertically
             ) {
                 Box(
                     modifier = Modifier.size(28.dp).clip(RoundedCornerShape(7.dp)).background(accent.copy(alpha = 0.15f)),
@@ -322,7 +314,6 @@ private fun AlertCard(title: String, message: String, type: String) {
     )
 }
 
-/** Assistance chip. */
 @Composable
 private fun AssistanceChip(label: String, icon: String) {
     Box(
@@ -335,7 +326,7 @@ private fun AssistanceChip(label: String, icon: String) {
     ) {
         Row(
             modifier = Modifier.fillMaxSize(),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = CenterVertically,
             horizontalArrangement = Arrangement.Center
         ) {
             Text(icon, fontSize = 16.sp)
@@ -345,17 +336,16 @@ private fun AssistanceChip(label: String, icon: String) {
     }
 }
 
-/** Emergency checklist item. */
 @Composable
 private fun EmergencyChecklistItem(text: String, checked: Boolean) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = CenterVertically
     ) {
-        androidx.compose.material3.Checkbox(
+        Checkbox(
             checked = checked,
             onCheckedChange = { /* demo only */ },
-            colors = androidx.compose.material3.CheckboxDefaults.colors(
+            colors = CheckboxDefaults.colors(
                 checkedColor = ConfirmedText,
                 uncheckedColor = BorderSoft
             )
@@ -365,7 +355,6 @@ private fun EmergencyChecklistItem(text: String, checked: Boolean) {
     }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

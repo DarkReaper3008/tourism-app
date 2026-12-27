@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -64,7 +66,6 @@ fun DealsScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Filter chips
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -79,7 +80,6 @@ fun DealsScreen(
         }
         Spacer(Modifier.height(16.dp))
 
-        // Deal cards
         filtered.forEach { deal ->
             DealCard(
                 deal = deal,
@@ -91,7 +91,6 @@ fun DealsScreen(
 
         Spacer(Modifier.height(24.dp))
 
-        // How it works card
         TSCard(
             corner = 14,
             content = {
@@ -121,7 +120,6 @@ fun DealsScreen(
     }
 }
 
-/** Individual deal card. */
 @Composable
 private fun DealCard(
     deal: com.tourism.app.data.Deal,
@@ -176,10 +174,9 @@ private fun DealCard(
                 }
             }
         }
-    )
+    }
 }
 
-/** Discount badge inline. */
 @Composable
 private fun DiscountBadgeInline(text: String) {
     androidx.compose.foundation.layout.Box(
@@ -192,7 +189,6 @@ private fun DiscountBadgeInline(text: String) {
     }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

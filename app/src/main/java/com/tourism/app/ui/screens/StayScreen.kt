@@ -1,5 +1,6 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,7 +80,6 @@ fun StayScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Filter modal simulation
         if (filterOpen) {
             TSCard(corner = 16, content = {
                 Column {
@@ -111,7 +111,6 @@ fun StayScreen(
             Spacer(Modifier.height(16.dp))
         }
 
-        // Filter chips
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -123,7 +122,6 @@ fun StayScreen(
         }
         Spacer(Modifier.height(16.dp))
 
-        // Demo note
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -145,7 +143,6 @@ fun StayScreen(
         }
         Spacer(Modifier.height(12.dp))
 
-        // Stay listings
         val filtered = if (selectedCategory == "All") DemoData.stays else DemoData.stays.filter { it.tag == selectedCategory }
         filtered.forEach { stay ->
             StayCard(
@@ -157,7 +154,6 @@ fun StayScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        // Promo callout linking to Deals
         TSCard(
             corner = 14,
             content = {
@@ -182,7 +178,6 @@ fun StayScreen(
     }
 }
 
-/** Individual stay listing card. */
 @Composable
 private fun StayCard(
     stay: com.tourism.app.data.Stay,
@@ -237,13 +232,10 @@ private fun StayCard(
                 }
             }
         }
-    )
+    }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)
 }
-
-

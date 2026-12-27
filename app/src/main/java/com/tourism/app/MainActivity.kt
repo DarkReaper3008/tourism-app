@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
@@ -58,29 +59,23 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
 
-    // Bottom navigation visibility: hide on onboarding/auth/closing screens
     val bottomNavRoutes = listOf(
         Routes.EXPLORE, Routes.ITINERARY, Routes.BOOKINGS, Routes.DEALS, Routes.SAFETY
     )
 
     SnackbarHost(hostState = snackbarHostState)
 
-    // Current route for bottom nav visibility
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry.route
-
     fun show(message: String) {
         coroutineScope.launch {
-            snackbarHostState.showSnackbar(
-                message = message,
-                duration = SnackbarDuration.Short
-            )
+            snackbarHostState.showSnackbar(message = message, duration = SnackbarDuration.Short)
         }
     }
 
-    fun navigateAndPop(route: String, popUpToRoute: String) {
-        navController.popBackStack(popUpToRoute, inclusive = true)
-        navController.navigate(route)
+    // Track current route for bottom nav visibility
+    val currentRoute by remember { mutableStateOf(Routes.WELCOME) }
+    LaunchedEffect(navController) {
+        val entry = navController.currentBackStackEntry
+        currentRoute.value = entry.route
     }
 
     NavHost(
@@ -92,7 +87,8 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onGetStarted = { navController.navigate(Routes.SIGN_UP) },
                 onLogIn = {
                     repository.signUp(name = "Demo User", phone = DemoData.DEMO_PHONE)
-                    navigateAndPop(Routes.EXPLORE, Routes.WELCOME)
+                    navController.popBackStack(Routes.WELCOME, inclusive = true)
+                    navController.navigate(Routes.EXPLORE)
                     show("Welcome back, Demo User!")
                 }
             )
@@ -105,7 +101,8 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 },
                 onLogIn = {
                     repository.signUp(name = "Demo User", phone = DemoData.DEMO_PHONE)
-                    navigateAndPop(Routes.EXPLORE, Routes.WELCOME)
+                    navController.popBackStack(Routes.WELCOME, inclusive = true)
+                    navController.navigate(Routes.EXPLORE)
                 },
                 onBack = { navController.popBackStack() }
             )
@@ -114,7 +111,8 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
             VerifyScreen(
                 onVerify = {
                     repository.verifyOtp()
-                    navigateAndPop(Routes.EXPLORE, Routes.WELCOME)
+                    navController.popBackStack(Routes.WELCOME, inclusive = true)
+                    navController.navigate(Routes.EXPLORE)
                     show("Phone verified. Welcome to Travel Shield!")
                 },
                 onBack = { navController.popBackStack() }
@@ -130,9 +128,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onStay = { navController.navigate(Routes.STAY) },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.EXPLORE) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.EXPLORE
@@ -160,9 +156,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.STAY) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.STAY
@@ -190,9 +184,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.TRANSPORT) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.TRANSPORT
@@ -217,9 +209,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.RENT) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.RENT
@@ -242,9 +232,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.PLACES) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.PLACES
@@ -268,9 +256,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.ITINERARY) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.ITINERARY
@@ -281,9 +267,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.DEALS) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.DEALS
@@ -302,9 +286,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.BOOKINGS) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.BOOKINGS
@@ -323,9 +305,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
                     if (route != Routes.SAFETY) {
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestination) { inclusive = true }
-                        }
+                        navController.navigate(route)
                     }
                 },
                 currentRoute = Routes.SAFETY
@@ -338,9 +318,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
         TravelBottomNav(
             currentRoute = currentRoute,
             onTabSelected = { route ->
-                navController.navigate(route) {
-                    popUpTo(navController.graph.startDestination) { inclusive = true }
-                }
+                navController.navigate(route)
             }
         )
     }

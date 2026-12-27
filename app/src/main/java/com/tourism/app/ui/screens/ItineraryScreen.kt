@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -14,9 +15,11 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabSelectedIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -80,7 +83,6 @@ fun ItineraryScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Day tabs
         TabRow(
             selectedTabIndex = selectedDay - 1,
             modifier = Modifier.fillMaxWidth(),
@@ -96,7 +98,6 @@ fun ItineraryScreen(
         }
         Spacer(Modifier.height(16.dp))
 
-        // Activities timeline
         if (activitiesForDay.isEmpty()) {
             com.tourism.app.ui.components.PlaceholderNote(
                 emoji = "📭",
@@ -104,32 +105,27 @@ fun ItineraryScreen(
                 body = "Tap + Add Activity to start building your day."
             )
         } else {
-            activitiesForEachWithIndex(activitiesForDay) { index, item ->
+            activitiesForDay.withIndex().forEach { (index, item) ->
                 TimelineItem(
                     item = item,
                     isFirst = index == 0,
-                    isLast = index == activitiesForDay.size - 1,
-                    onToggle: { completed ->
-                        // toggle handled via state in parent
-                    },
-                    onDelete: {
-                        // delete handled via state in parent
-                    }
+                    isLast = index == activitiesForDay.size - 1
                 )
-                Spacer(Modifier.height(12.dp))
+                if (index < activitiesForDay.size - 1) {
+                    Spacer(Modifier.height(12.dp))
+                }
             }
         }
 
         Spacer(Modifier.height(20.dp))
 
-        // Smart suggestions
         TSCard(
             corner = 14,
             content = {
                 Column {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text("🧠", fontSize = 16.sp)
                         Spacer(Modifier.width(8.dp))
@@ -164,14 +160,11 @@ fun ItineraryScreen(
     }
 }
 
-/** Timeline item row. */
 @Composable
 private fun TimelineItem(
     item: com.tourism.app.data.ItineraryItem,
     isFirst: Boolean,
-    isLast: Boolean,
-    onToggle: (Boolean) -> Unit,
-    onDelete: () -> Unit
+    isLast: Boolean
 ) {
     Column(
         modifier = Modifier.fillMaxWidth()
@@ -180,14 +173,12 @@ private fun TimelineItem(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.Top
         ) {
-            // Time
             Column(
                 modifier = Modifier.width(60.dp)
             ) {
                 Text(item.time, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                 Text(item.subtitle, fontSize = 10.sp, color = TextSecondary)
             }
-            // Connector line
             Box(
                 modifier = Modifier
                     .width(2.dp)
@@ -195,13 +186,12 @@ private fun TimelineItem(
                     .background(BorderSoft)
                     .align(Alignment.CenterHorizontally)
             ) { }
-            // Content
             Column(
                 modifier = Modifier.weight(1f)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = CenterVertically
                 ) {
                     Text(item.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
                     Spacer(Modifier.width(8.dp))
@@ -218,18 +208,6 @@ private fun TimelineItem(
     }
 }
 
-/** Helper to iterate with index. */
-@Composable
-private fun activitiesForEachWithIndex(
-    items: List<com.tourism.app.data.ItineraryItem>,
-    itemContent: @Composable (index: Int, item: com.tourism.app.data.ItineraryItem) -> Unit
-) {
-    items.withIndex().forEach { (index, item) ->
-        itemContent(index, item)
-    }
-}
-
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

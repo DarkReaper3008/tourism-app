@@ -50,7 +50,6 @@ fun TripReadyScreen(
             .background(Background)
             .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
-        // Closing hero banner
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -65,7 +64,7 @@ fun TripReadyScreen(
                 ),
             contentAlignment = Alignment.Center
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(horizontalAlignment = CenterHorizontally) {
                 Text("🛡️✈️", fontSize = 40.sp)
                 Spacer(Modifier.height(14.dp))
                 Text(
@@ -92,7 +91,6 @@ fun TripReadyScreen(
 
         Spacer(Modifier.height(24.dp))
 
-        // Full category icon strip
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -131,7 +129,7 @@ fun TripReadyScreen(
 
         Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = CenterHorizontally
         ) {
             PrimaryButton(
                 text = "Back to Explore",
@@ -152,7 +150,6 @@ fun TripReadyScreen(
     }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

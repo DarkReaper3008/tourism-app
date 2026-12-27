@@ -4,18 +4,24 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,9 +40,9 @@ import com.tourism.app.ui.theme.BorderSoft
 import com.tourism.app.ui.theme.TextPrimary
 import com.tourism.app.ui.theme.TextSecondary
 import com.tourism.app.ui.theme.Navy
-import com.tourism.app.ui.theme.ActionBlueSoft
 import com.tourism.app.ui.theme.RatingAmber
 import com.tourism.app.ui.theme.ActionBlueSoft
+import com.tourism.app.data.DemoData
 
 @Composable
 fun ExploreScreen(
@@ -67,7 +73,6 @@ fun ExploreScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Interactive search card
         TSCard(
             corner = 20,
             content = {
@@ -86,8 +91,8 @@ fun ExploreScreen(
                             modifier = Modifier.weight(1f).clickable { /* open destination picker */ }
                         )
                         IconButton(onClick = { /* clear */ }) {
-                            androidx.compose.material3.Icon(
-                                imageVector = androidx.compose.material.icons.Icons.Default.Close,
+                            Icon(
+                                imageVector = Icons.Default.Close,
                                 contentDescription = "Clear destination",
                                 tint = TextSecondary
                             )
@@ -113,7 +118,6 @@ fun ExploreScreen(
         )
         Spacer(Modifier.height(20.dp))
 
-        // Category shortcut strip
         SectionHeader(title = "Quick Access", action = "View all", onAction = {})
         Spacer(Modifier.height(8.dp))
         Row(
@@ -142,37 +146,35 @@ fun ExploreScreen(
                             "Plan" -> onPlan()
                             else -> { /* no-op for demo */ }
                         } }
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Column(
-                            modifier = Modifier.fillMaxSize(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(emoji, fontSize = 20.sp)
-                            Spacer(Modifier.height(4.dp))
-                            Text(label, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
-                        }
+                        Text(emoji, fontSize = 20.sp)
+                        Spacer(Modifier.height(4.dp))
+                        Text(label, fontSize = 11.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
                     }
                 }
             }
         }
         Spacer(Modifier.height(20.dp))
 
-        // Popular destinations
         SectionHeader(title = "Popular Destinations", action = "View all", onAction = {})
         Spacer(Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            com.tourism.app.data.DemoData.popularDestinations.forEach { dest ->
+            DemoData.popularDestinations.forEach { dest ->
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .height(110.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(
-                            androidx.compose.ui.graphics.Brush.linearGradient(
+                            Brush.linearGradient(
                                 colors = listOf(Navy.copy(alpha = 0.85f), ActionBlue.copy(alpha = 0.75f))
                             )
                         )
@@ -193,7 +195,6 @@ fun ExploreScreen(
         }
         Spacer(Modifier.height(20.dp))
 
-        // Quick access row
         SectionHeader(title = "Quick Access")
         Spacer(Modifier.height(8.dp))
         Row(
@@ -207,7 +208,6 @@ fun ExploreScreen(
     }
 }
 
-/** Quick access chip pill. */
 @Composable
 private fun QuickAccessChip(label: String, emoji: String, onClick: () -> Unit) {
     Box(
@@ -231,7 +231,6 @@ private fun QuickAccessChip(label: String, emoji: String, onClick: () -> Unit) {
     }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -14,8 +15,10 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabSelectedIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -62,7 +65,6 @@ fun RentScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Category tabs
         TabRow(
             selectedTabIndex = if (selectedCategory == "Bike") 0 else 1,
             modifier = Modifier.fillMaxWidth(),
@@ -81,7 +83,6 @@ fun RentScreen(
         }
         Spacer(Modifier.height(16.dp))
 
-        // Vehicle listings
         vehicles.forEach { vehicle ->
             VehicleCard(
                 vehicle = vehicle,
@@ -92,7 +93,6 @@ fun RentScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        // Info cards
         InfoCard(
             title = "Why rent?",
             body = "Freedom to explore, reach hidden places, and flexible rental periods.",
@@ -107,7 +107,6 @@ fun RentScreen(
     }
 }
 
-/** Individual vehicle card. */
 @Composable
 private fun VehicleCard(
     vehicle: com.tourism.app.data.Vehicle,
@@ -120,13 +119,13 @@ private fun VehicleCard(
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = CenterVertically
                 ) {
                     Column(
                         modifier = Modifier.weight(1f)
                     ) {
                         Row(
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalAlignment = CenterVertically
                         ) {
                             Text(vehicle.emoji, fontSize = 14.sp)
                             Spacer(Modifier.width(6.dp))
@@ -139,7 +138,7 @@ private fun VehicleCard(
                     }
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text("₹${vehicle.pricePerDay} / day", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                         Text("3 days = ₹${vehicle.pricePerDay * 3}", fontSize = 11.sp, color = TextSecondary)
@@ -155,10 +154,9 @@ private fun VehicleCard(
                 }
             }
         }
-    )
+    }
 }
 
-/** Info card helper. */
 @Composable
 private fun InfoCard(title: String, body: String, icon: String) {
     TSCard(
@@ -167,7 +165,7 @@ private fun InfoCard(title: String, body: String, icon: String) {
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = CenterVertically
                 ) {
                     Text(icon, fontSize = 16.sp)
                     Spacer(Modifier.width(8.dp))
@@ -177,11 +175,26 @@ private fun InfoCard(title: String, body: String, icon: String) {
                 Text(body, fontSize = 12.sp, color = TextSecondary)
             }
         }
-    )
+    }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)
+}
+
+@Composable
+private fun RatingRow(rating: Double, compact: Boolean = false) {
+    Row(
+        verticalAlignment = CenterVertically
+    ) {
+        Text("⭐", fontSize = if (compact) 10.sp else 12.sp)
+        Spacer(Modifier.width(3.dp))
+        Text(
+            text = "$rating",
+            fontSize = if (compact) 11.sp else 12.sp,
+            color = TextPrimary,
+            fontWeight = FontWeight.Medium
+        )
+    }
 }

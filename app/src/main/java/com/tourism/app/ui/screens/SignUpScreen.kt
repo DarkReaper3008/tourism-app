@@ -1,6 +1,7 @@
 package com.tourism.app.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -137,10 +138,9 @@ fun SignUpScreen(
         )
         Spacer(Modifier.height(16.dp))
 
-        // Alternative sign-up chips
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             PillChip(label = "Email", selected = true, onClick = {})
             PillChip(label = "Phone Number", selected = false, onClick = {})
@@ -149,13 +149,12 @@ fun SignUpScreen(
         }
         Spacer(Modifier.height(16.dp))
 
-        // Tip card
         TSCard(
             corner = 14,
             content = {
                 Column {
                     Row(
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text("💡", fontSize = 16.sp)
                         Spacer(Modifier.width(8.dp))
@@ -179,7 +178,7 @@ fun SignUpScreen(
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+            horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("Already have an account? ", fontSize = 13.sp, color = TextSecondary)
@@ -194,7 +193,6 @@ fun SignUpScreen(
     }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

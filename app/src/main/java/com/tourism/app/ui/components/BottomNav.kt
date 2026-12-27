@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,11 +16,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -29,7 +32,6 @@ import com.tourism.app.ui.theme.ActionBlue
 import com.tourism.app.ui.theme.BorderSoft
 import com.tourism.app.ui.theme.TextPrimary
 import com.tourism.app.ui.theme.TextSecondary
-import com.tourism.app.ui.theme.Navy
 
 data class BottomTab(
     val route: String,
@@ -65,7 +67,7 @@ fun TravelBottomNav(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
             BottomTabs.forEach { tab ->
                 val isSelected = selectedTab == tab.route
@@ -81,7 +83,7 @@ fun TravelBottomNav(
                             .fillMaxWidth()
                             .padding(vertical = 4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
                             text = tab.icon,
@@ -114,17 +116,10 @@ fun IconBox(
         modifier = modifier
             .size(size.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(
-                androidx.compose.ui.graphics.Brush.linearGradient(gradient)
-            ),
-        contentAlignment = androidx.compose.ui.Alignment.Center
+            .background(Brush.linearGradient(gradient)),
+        contentAlignment = Alignment.Center
     ) {
+        Icons.Default.Favorite
         Text(emoji, fontSize = (size * 0.6f).sp)
     }
-}
-
-/** Box import for IconBox - needs androidx.compose.foundation.layout.Box */
-@Composable
-private fun DummyBoxPlaceholder() {
-    // This ensures Box is referenced; actual Box import is via foundation.layout
 }

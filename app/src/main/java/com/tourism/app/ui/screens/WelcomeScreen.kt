@@ -45,7 +45,6 @@ fun WelcomeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // Gradient hero banner
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -61,7 +60,6 @@ fun WelcomeScreen(
             contentAlignment = Alignment.Center
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                // Shield + plane motif (placeholder vector)
                 Box(
                     modifier = Modifier.size(72.dp).clip(CircleShape),
                     contentAlignment = Alignment.Center
@@ -103,7 +101,6 @@ fun WelcomeScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        // Demo mode badge
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -119,7 +116,6 @@ fun WelcomeScreen(
             )
         }
 
-        // Platform store indicator line
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
             horizontalArrangement = Arrangement.Center,
@@ -132,7 +128,6 @@ fun WelcomeScreen(
     }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

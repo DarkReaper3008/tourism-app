@@ -70,7 +70,6 @@ fun BookingsScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Tabs
         TabRow(
             selectedTabIndex = if (selectedTab == "Upcoming") 0 else 1,
             modifier = Modifier.fillMaxWidth(),
@@ -117,7 +116,6 @@ fun BookingsScreen(
     }
 }
 
-/** Individual booking card. */
 @Composable
 private fun BookingCard(
     booking: com.tourism.app.data.BookingItem,
@@ -181,7 +179,6 @@ private fun BookingCard(
     }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)

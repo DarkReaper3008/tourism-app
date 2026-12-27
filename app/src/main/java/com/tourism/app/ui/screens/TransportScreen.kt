@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -16,6 +17,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabSelectedIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -73,7 +75,6 @@ fun TransportScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        // Mode tabs
         TabRow(
             selectedTabIndex = when (selectedMode) {
                 "Flights" -> 0
@@ -101,7 +102,6 @@ fun TransportScreen(
         }
         Spacer(Modifier.height(16.dp))
 
-        // Combo offer note
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -123,7 +123,6 @@ fun TransportScreen(
         }
         Spacer(Modifier.height(12.dp))
 
-        // Transport list
         items.forEach { item ->
             TransportCard(
                 item = item,
@@ -144,7 +143,6 @@ fun TransportScreen(
     }
 }
 
-/** Individual transport card. */
 @Composable
 private fun TransportCard(
     item: com.tourism.app.data.TransportItem,
@@ -219,10 +217,9 @@ private fun TransportCard(
                 }
             }
         }
-    )
+    }
 }
 
-/** Inline spacer helper. */
 @Composable
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)
