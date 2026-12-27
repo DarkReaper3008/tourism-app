@@ -169,9 +169,7 @@ private fun BookingCard(
                                 text = "Cancel",
                                 modifier = Modifier.width(70.dp).height(32.dp),
                                 onClick = onCancel
-                            ) {
-                                Text("Cancel", fontSize = 10.sp, fontWeight = FontWeight.Medium)
-                            }
+                            )
                         }
                     }
                 }

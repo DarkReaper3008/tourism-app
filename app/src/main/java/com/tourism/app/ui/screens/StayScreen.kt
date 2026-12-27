@@ -228,9 +228,7 @@ private fun StayCard(
                         text = "Select",
                         modifier = Modifier.width(80.dp).height(36.dp),
                         onClick = onBook
-                    ) {
-                        Text("Select", fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                    }
+                    )
                 }
             }
         }

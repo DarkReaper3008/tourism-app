@@ -160,9 +160,7 @@ private fun DealCard(
                                 onCopyCode(deal.code)
                                 copiedState.value = true
                             }
-                        ) {
-                            Text(if (copied) "Copied!" else "Copy", fontSize = 10.sp, fontWeight = FontWeight.Medium)
-                        }
+                        )
                     }
                 }
                 Spacer(Modifier.height(8.dp))

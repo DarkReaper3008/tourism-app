@@ -148,9 +148,7 @@ private fun VehicleCard(
                             text = "Book",
                             modifier = Modifier.width(70.dp).height(34.dp),
                             onClick = onBook
-                        ) {
-                            Text("Book", fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                        }
+                        )
                     }
                 }
             }
