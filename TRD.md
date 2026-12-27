@@ -2,7 +2,7 @@
 
 **Project:** Tourism Aggregator — Android App  
 **Version:** 1.0  
-**GitHub:** https://github.com/[YOUR-USERNAME]/[YOUR-REPO-NAME]
+**GitHub:** https://github.com/DarkReaper3008/tourism-app
 
 ---
 

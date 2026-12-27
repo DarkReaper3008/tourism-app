@@ -1,7 +1,7 @@
 # Known Errors & Fixes
 
 **Project:** Tourism Aggregator — Android App  
-**GitHub:** https://github.com/[YOUR-USERNAME]/[YOUR-REPO-NAME]
+**GitHub:** https://github.com/DarkReaper3008/tourism-app
 
 This file documents errors we've already solved so they are **not repeated**. When you encounter a new error, add it here using the format below.
 

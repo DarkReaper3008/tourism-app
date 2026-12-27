@@ -6,9 +6,9 @@ A **$0-upfront** native Android app that aggregates tourism sectors: places to v
 
 ## 🔗 GitHub
 
-- **Repository:** https://github.com/[YOUR-USERNAME]/[YOUR-REPO-NAME]
-- **Issues / Bug reports:** https://github.com/[YOUR-USERNAME]/[YOUR-REPO-NAME]/issues
-- **Projects / Roadmap:** https://github.com/[YOUR-USERNAME]/[YOUR-REPO-NAME]/projects
+- **Repository:** https://github.com/DarkReaper3008/tourism-app
+- **Issues / Bug reports:** https://github.com/DarkReaper3008/tourism-app/issues
+- **Projects / Roadmap:** https://github.com/DarkReaper3008/tourism-app/projects
 
 ## 📱 Tech Stack
 
@@ -48,7 +48,7 @@ A **$0-upfront** native Android app that aggregates tourism sectors: places to v
 
 1. Clone the repo:
    ```bash
-   git clone https://github.com/[YOUR-USERNAME]/[YOUR-REPO-NAME].git
+   git clone https://github.com/DarkReaper3008/tourism-app.git
    cd [YOUR-REPO-NAME]
    ```
 
