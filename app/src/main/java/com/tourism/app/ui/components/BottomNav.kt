@@ -53,7 +53,8 @@ fun TravelBottomNav(
     onTabSelected: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var selectedTab by remember { mutableStateOf(currentRoute) }
+    val selectedTabState = remember { mutableStateOf(currentRoute) }
+    val selectedTab = selectedTabState.value
 
     Surface(
         modifier = modifier
@@ -73,7 +74,7 @@ fun TravelBottomNav(
                 val isSelected = selectedTab == tab.route
                 IconButton(
                     onClick = {
-                        selectedTab = tab.route
+                        selectedTabState.value = tab.route
                         onTabSelected(tab.route)
                     },
                     modifier = Modifier.weight(1f)
@@ -119,7 +120,6 @@ fun IconBox(
             .background(Brush.linearGradient(gradient)),
         contentAlignment = Alignment.Center
     ) {
-        Icons.Default.Favorite
         Text(emoji, fontSize = (size * 0.6f).sp)
     }
 }

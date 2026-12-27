@@ -55,9 +55,12 @@ fun ExploreScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var destination by rememberSaveable { mutableStateOf("Goa") }
-    var dates by rememberSaveable { mutableStateOf("12 Oct - 15 Oct") }
-    var travellers by rememberSaveable { mutableStateOf("2 Travellers") }
+    val destinationState = rememberSaveable { mutableStateOf("Goa") }
+    val destination = destinationState.value
+    val datesState = rememberSaveable { mutableStateOf("12 Oct - 15 Oct") }
+    val dates = datesState.value
+    val travellersState = rememberSaveable { mutableStateOf("2 Travellers") }
+    val travellers = travellersState.value
 
     Column(
         modifier = Modifier
@@ -175,7 +178,7 @@ fun ExploreScreen(
                         .clip(RoundedCornerShape(16.dp))
                         .background(
                             Brush.linearGradient(
-                                colors = listOf(Navy.copy(alpha = 0.85f), ActionBlue.copy(alpha = 0.75f))
+                                colors = listOf(Navy, ActionBlue)
                             )
                         )
                 ) {

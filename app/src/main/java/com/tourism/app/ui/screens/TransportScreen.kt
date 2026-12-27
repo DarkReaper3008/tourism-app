@@ -53,7 +53,8 @@ fun TransportScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var selectedMode by rememberSaveable { mutableStateOf("Flights") }
+    val selectedModeState = rememberSaveable { mutableStateOf("Flights") }
+    val selectedMode = selectedModeState.value
 
     val items = when (selectedMode) {
         "Flights" -> DemoData.flights
@@ -86,17 +87,17 @@ fun TransportScreen(
         ) {
             Tab(
                 selected = selectedMode == "Flights",
-                onClick = { selectedMode = "Flights" },
+                onClick = { selectedModeState.value = "Flights" },
                 text = { Text("Flights", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
             Tab(
                 selected = selectedMode == "Trains",
-                onClick = { selectedMode = "Trains" },
+                onClick = { selectedModeState.value = "Trains" },
                 text = { Text("Trains", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
             Tab(
                 selected = selectedMode == "Buses",
-                onClick = { selectedMode = "Buses" },
+                onClick = { selectedModeState.value = "Buses" },
                 text = { Text("Buses", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
         }

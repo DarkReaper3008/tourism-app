@@ -47,7 +47,8 @@ fun PlacesScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var selectedFilter by rememberSaveable { mutableStateOf("All") }
+    val selectedFilterState = rememberSaveable { mutableStateOf("All") }
+    val selectedFilter = selectedFilterState.value
 
     val filtered = if (selectedFilter == "All") DemoData.places else DemoData.places.filter { it.category == selectedFilter }
 
@@ -73,7 +74,7 @@ fun PlacesScreen(
                 PillChip(
                     label = chip,
                     selected = selectedFilter == chip,
-                    onClick = { selectedFilter = chip }
+                    onClick = { selectedFilterState.value = chip }
                 )
             }
         }

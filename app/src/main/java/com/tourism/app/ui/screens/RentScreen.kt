@@ -47,7 +47,8 @@ fun RentScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var selectedCategory by rememberSaveable { mutableStateOf("Bike") }
+    val selectedCategoryState = rememberSaveable { mutableStateOf("Bike") }
+    val selectedCategory = selectedCategoryState.value
 
     val vehicles = DemoData.vehicles.filter { it.category == selectedCategory }
 
@@ -73,12 +74,12 @@ fun RentScreen(
             Tab(
                 text = { Text("Bikes & Scooters", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
                 label = { Text("Bikes & Scooters", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                onClick = { selectedCategory = "Bike" }
+                onClick = { selectedCategoryState.value = "Bike" }
             )
             Tab(
                 text = { Text("Cars", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
                 label = { Text("Cars", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                onClick = { selectedCategory = "Car" }
+                onClick = { selectedCategoryState.value = "Car" }
             )
         }
         Spacer(Modifier.height(16.dp))

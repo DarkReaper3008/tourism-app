@@ -46,7 +46,8 @@ fun DealsScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var selectedFilter by rememberSaveable { mutableStateOf("All") }
+    val selectedFilterState = rememberSaveable { mutableStateOf("All") }
+    val selectedFilter = selectedFilterState.value
     val context: Context = LocalContext.current
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
 
@@ -74,7 +75,7 @@ fun DealsScreen(
                 PillChip(
                     label = chip,
                     selected = selectedFilter == chip,
-                    onClick = { selectedFilter = chip }
+                    onClick = { selectedFilterState.value = chip }
                 )
             }
         }
@@ -125,7 +126,8 @@ private fun DealCard(
     deal: com.tourism.app.data.Deal,
     onCopyCode: (String) -> Unit
 ) {
-    var copied by remember { mutableStateOf(false) }
+    val copiedState = remember { mutableStateOf(false) }
+    val copied = copiedState.value
 
     TSCard(
         corner = 16,
@@ -156,7 +158,7 @@ private fun DealCard(
                             enabled = !copied,
                             onClick = {
                                 onCopyCode(deal.code)
-                                copied = true
+                                copiedState.value = true
                             }
                         ) {
                             Text(if (copied) "Copied!" else "Copy", fontSize = 10.sp, fontWeight = FontWeight.Medium)

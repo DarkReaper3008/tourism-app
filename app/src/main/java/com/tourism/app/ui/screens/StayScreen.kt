@@ -54,8 +54,10 @@ fun StayScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var selectedCategory by rememberSaveable { mutableStateOf("All") }
-    var filterOpen by remember { mutableStateOf(false) }
+    val selectedCategoryState = rememberSaveable { mutableStateOf("All") }
+    val selectedCategory = selectedCategoryState.value
+    val filterOpenState = remember { mutableStateOf(false) }
+    val filterOpen = filterOpenState.value
 
     Column(
         modifier = Modifier
@@ -68,7 +70,7 @@ fun StayScreen(
             subtitle = "Goa · 12 Oct - 15 Oct · 2 Travellers",
             onBack = onBack,
             action = {
-                IconButton(onClick = { filterOpen = !filterOpen }) {
+                IconButton(onClick = { filterOpenState.value = !filterOpenState.value }) {
                     Icon(
                         imageVector = Icons.Default.Tune,
                         contentDescription = "Filter",
@@ -83,16 +85,16 @@ fun StayScreen(
         if (filterOpen) {
             TSCard(corner = 16, content = {
                 Column {
-                    SectionHeader(title = "Filters", action = "Clear", onAction = { selectedCategory = "All" })
+                    SectionHeader(title = "Filters", action = "Clear", onAction = { selectedCategoryState.value = "All" })
                     Spacer(Modifier.height(10.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        PillChip("All", selected = selectedCategory == "All") { selectedCategory = "All" }
-                        PillChip("Hotels", selected = selectedCategory == "Hotels") { selectedCategory = "Hotels" }
-                        PillChip("Resorts", selected = selectedCategory == "Resorts") { selectedCategory = "Resorts" }
-                        PillChip("Homestays", selected = selectedCategory == "Homestays") { selectedCategory = "Homestays" }
+                        PillChip("All", selected = selectedCategory == "All") { selectedCategoryState.value = "All" }
+                        PillChip("Hotels", selected = selectedCategory == "Hotels") { selectedCategoryState.value = "Hotels" }
+                        PillChip("Resorts", selected = selectedCategory == "Resorts") { selectedCategoryState.value = "Resorts" }
+                        PillChip("Homestays", selected = selectedCategory == "Homestays") { selectedCategoryState.value = "Homestays" }
                     }
                     Spacer(Modifier.height(10.dp))
                     SectionHeader(title = "Price Range")
@@ -115,10 +117,10 @@ fun StayScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            PillChip("All", selected = selectedCategory == "All") { selectedCategory = "All" }
-            PillChip("Hotels", selected = selectedCategory == "Hotels") { selectedCategory = "Hotels" }
-            PillChip("Resorts", selected = selectedCategory == "Resorts") { selectedCategory = "Resorts" }
-            PillChip("Homestays", selected = selectedCategory == "Homestays") { selectedCategory = "Homestays" }
+            PillChip("All", selected = selectedCategory == "All") { selectedCategoryState.value = "All" }
+            PillChip("Hotels", selected = selectedCategory == "Hotels") { selectedCategoryState.value = "Hotels" }
+            PillChip("Resorts", selected = selectedCategory == "Resorts") { selectedCategoryState.value = "Resorts" }
+            PillChip("Homestays", selected = selectedCategory == "Homestays") { selectedCategoryState.value = "Homestays" }
         }
         Spacer(Modifier.height(16.dp))
 

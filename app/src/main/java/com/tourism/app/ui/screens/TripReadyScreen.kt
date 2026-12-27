@@ -20,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,13 +54,7 @@ fun TripReadyScreen(
                 .fillMaxWidth()
                 .height(260.dp)
                 .clip(RoundedCornerShape(28.dp))
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(Navy, NavyDark, ActionBlueDark),
-                        start = Alignment.TopCenter,
-                        end = Alignment.BottomCenter
-                    )
-                ),
+                .background(Navy),
             contentAlignment = Alignment.Center
         ) {
             Column(horizontalAlignment = CenterHorizontally) {

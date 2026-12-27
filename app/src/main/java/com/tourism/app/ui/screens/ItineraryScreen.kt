@@ -50,7 +50,8 @@ fun ItineraryScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var selectedDay by rememberSaveable { mutableStateOf(1) }
+    val selectedDayState = rememberSaveable { mutableStateOf(1) }
+    val selectedDay = selectedDayState.value
 
     val dayItems = listOf(
         Pair(1, "Day 1"),
@@ -92,7 +93,7 @@ fun ItineraryScreen(
                 Tab(
                     text = { Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium) },
                     label = { Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                    onClick = { selectedDay = dayNum }
+                    onClick = { selectedDayState.value = dayNum }
                 )
             }
         }

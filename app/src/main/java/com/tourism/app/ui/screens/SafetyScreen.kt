@@ -50,7 +50,8 @@ fun SafetyScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var trustedSharing by rememberSaveable { mutableStateOf(false) }
+    val trustedSharingState = rememberSaveable { mutableStateOf(false) }
+    val trustedSharing = trustedSharingState.value
 
     Column(
         modifier = Modifier
@@ -128,7 +129,7 @@ fun SafetyScreen(
                         Spacer(Modifier.width(8.dp))
                         Switch(
                             checked = trustedSharing,
-                            onCheckedChange = { trustedSharing = it },
+                            onCheckedChange = { trustedSharingState.value = it },
                             colors = SwitchDefaults.colors(
                                 checkedColor = ActionBlue,
                                 checkedThumbColor = Color.White,

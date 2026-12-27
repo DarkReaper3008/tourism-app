@@ -46,9 +46,12 @@ fun VerifyScreen(
     onVerify: () -> Unit,
     onBack: () -> Unit
 ) {
-    var phone by rememberSaveable { mutableStateOf(DemoData.DEMO_PHONE) }
-    var otpDigits by rememberSaveable { mutableStateOf(listOf("", "", "", "", "", "")) }
-    var secondsRemaining by remember { mutableStateOf(45) }
+    val phoneState = rememberSaveable { mutableStateOf(DemoData.DEMO_PHONE) }
+    val phone = phoneState.value
+    val otpDigitsState = rememberSaveable { mutableStateOf(listOf("", "", "", "", "", "")) }
+    val otpDigits = otpDigitsState.value
+    val secondsRemainingState = remember { mutableStateOf(45) }
+    val secondsRemaining = secondsRemainingState.value
 
     Column(
         modifier = Modifier

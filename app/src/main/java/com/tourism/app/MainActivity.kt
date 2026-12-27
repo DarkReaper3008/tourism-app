@@ -3,9 +3,9 @@ package com.tourism.app
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -52,7 +52,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** Root navigation host connecting all 13 routes. */
 @Composable
 internal fun TravelShieldApp(repository: DemoStateRepository) {
     val navController = rememberNavController()
@@ -71,12 +70,11 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
         }
     }
 
-    // Track current route for bottom nav visibility
-    val currentRoute by remember { mutableStateOf(Routes.WELCOME) }
+    val currentRouteState = remember { mutableStateOf(Routes.WELCOME) }
     LaunchedEffect(navController) {
-        val entry = navController.currentBackStackEntry
-        currentRoute.value = entry.route
+        currentRouteState.value = navController.currentBackStackEntry.route
     }
+    val currentRoute = currentRouteState.value
 
     NavHost(
         navController = navController,
@@ -127,9 +125,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onSafety = { navController.navigate(Routes.SAFETY) },
                 onStay = { navController.navigate(Routes.STAY) },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.EXPLORE) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.EXPLORE) navController.navigate(route)
                 },
                 currentRoute = Routes.EXPLORE
             )
@@ -155,9 +151,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onDeals = { navController.navigate(Routes.DEALS) },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.STAY) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.STAY) navController.navigate(route)
                 },
                 currentRoute = Routes.STAY
             )
@@ -183,9 +177,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.TRANSPORT) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.TRANSPORT) navController.navigate(route)
                 },
                 currentRoute = Routes.TRANSPORT
             )
@@ -208,9 +200,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.RENT) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.RENT) navController.navigate(route)
                 },
                 currentRoute = Routes.RENT
             )
@@ -231,9 +221,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.PLACES) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.PLACES) navController.navigate(route)
                 },
                 currentRoute = Routes.PLACES
             )
@@ -255,9 +243,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onTripReady = { navController.navigate(Routes.TRIP_READY) },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.ITINERARY) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.ITINERARY) navController.navigate(route)
                 },
                 currentRoute = Routes.ITINERARY
             )
@@ -266,9 +252,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
             DealsScreen(
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.DEALS) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.DEALS) navController.navigate(route)
                 },
                 currentRoute = Routes.DEALS
             )
@@ -285,9 +269,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onTripReady = { navController.navigate(Routes.TRIP_READY) },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.BOOKINGS) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.BOOKINGS) navController.navigate(route)
                 },
                 currentRoute = Routes.BOOKINGS
             )
@@ -304,16 +286,13 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
             SafetyScreen(
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
-                    if (route != Routes.SAFETY) {
-                        navController.navigate(route)
-                    }
+                    if (route != Routes.SAFETY) navController.navigate(route)
                 },
                 currentRoute = Routes.SAFETY
             )
         }
     }
 
-    // Bottom navigation bar (shown only on core main tabs)
     if (bottomNavRoutes.contains(currentRoute)) {
         TravelBottomNav(
             currentRoute = currentRoute,

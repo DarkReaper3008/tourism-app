@@ -50,11 +50,16 @@ fun SignUpScreen(
     onLogIn: () -> Unit,
     onBack: () -> Unit
 ) {
-    var name by rememberSaveable { mutableStateOf("") }
-    var email by rememberSaveable { mutableStateOf("") }
-    var phone by rememberSaveable { mutableStateOf("+91 ") }
-    var password by rememberSaveable { mutableStateOf("") }
-    var passwordVisible by remember { mutableStateOf(false) }
+    val nameState = rememberSaveable { mutableStateOf("") }
+    val name = nameState.value
+    val emailState = rememberSaveable { mutableStateOf("") }
+    val email = emailState.value
+    val phoneState = rememberSaveable { mutableStateOf("+91 ") }
+    val phone = phoneState.value
+    val passwordState = rememberSaveable { mutableStateOf("") }
+    val password = passwordState.value
+    val passwordVisibleState = remember { mutableStateOf(false) }
+    val passwordVisible = passwordVisibleState.value
 
     Column(
         modifier = Modifier
@@ -74,7 +79,7 @@ fun SignUpScreen(
             label = "Full Name",
             value = name,
             placeholder = "Enter your full name",
-            onValueChange = { name = it }
+            onValueChange = { nameState.value = it }
         )
         Spacer(Modifier.height(12.dp))
 
@@ -82,7 +87,7 @@ fun SignUpScreen(
             label = "Email Address",
             value = email,
             placeholder = "you@example.com",
-            onValueChange = { email = it },
+            onValueChange = { emailState.value = it },
             keyboardType = KeyboardType.Email
         )
         Spacer(Modifier.height(12.dp))
@@ -94,7 +99,7 @@ fun SignUpScreen(
                 label = "Phone Number",
                 value = phone,
                 placeholder = "+91 ",
-                onValueChange = { phone = it },
+                onValueChange = { phoneState.value = it },
                 keyboardType = KeyboardType.Number
             )
         }
@@ -105,12 +110,12 @@ fun SignUpScreen(
         ) {
             OutlinedTextField(
                 value = password,
-                onValueChange = { password = it },
+                onValueChange = { passwordState.value = it },
                 placeholder = { Text("Create password", fontSize = 13.sp, color = TextSecondary) },
                 trailingIcon = {
-                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                    IconButton(onClick = { passwordVisibleState.value = !passwordVisibleState.value }) {
                         Icon(
-                            imageVector = if (passwordVisible)
+                            imageVector = if (passwordVisibleState.value)
                                 Icons.Default.VisibilityOff
                             else
                                 Icons.Default.Visibility,

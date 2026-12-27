@@ -51,7 +51,8 @@ fun BookingsScreen(
     onNavigateBottomTab: (String) -> Unit,
     currentRoute: String
 ) {
-    var selectedTab by rememberSaveable { mutableStateOf("Upcoming") }
+    val selectedTabState = rememberSaveable { mutableStateOf("Upcoming") }
+    val selectedTab = selectedTabState.value
 
     val upcoming = DemoData.bookings.filter { it.status == "Confirmed" }
     val past = DemoData.bookings.filter { it.status != "Confirmed" }
@@ -77,12 +78,12 @@ fun BookingsScreen(
         ) {
             Tab(
                 selected = selectedTab == "Upcoming",
-                onClick = { selectedTab = "Upcoming" },
+                onClick = { selectedTabState.value = "Upcoming" },
                 text = { Text("Upcoming", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
             Tab(
                 selected = selectedTab == "Past",
-                onClick = { selectedTab = "Past" },
+                onClick = { selectedTabState.value = "Past" },
                 text = { Text("Past", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
         }
