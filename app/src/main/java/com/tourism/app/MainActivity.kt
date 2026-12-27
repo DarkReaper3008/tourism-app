@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.LocalContentAlpha
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -38,14 +39,12 @@ import com.tourism.app.ui.screens.SignUpScreen
 
 class MainActivity : ComponentActivity() {
 
-    private val repository: DemoStateRepository by lazy {
-        DemoStateRepository(LocalContext.current)
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             TravelShieldTheme {
+                val context = LocalContext.current
+                val repository = remember { DemoStateRepository(context) }
                 TravelShieldApp(repository = repository)
             }
         }

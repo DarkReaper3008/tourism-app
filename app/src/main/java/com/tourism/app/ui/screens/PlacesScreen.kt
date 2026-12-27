@@ -13,7 +13,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
@@ -130,9 +130,7 @@ private fun PlaceCard(
                             text = "Add",
                             modifier = Modifier.width(60.dp).height(32.dp),
                             onClick = onAddToItinerary
-                        ) {
-                            Text("Add", fontSize = 10.sp, fontWeight = FontWeight.Medium)
-                        }
+                        )
                     }
                 }
                 Spacer(Modifier.height(10.dp))
