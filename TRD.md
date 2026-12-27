@@ -174,6 +174,18 @@ createdAt: Timestamp
   3. Assemble debug APK
   4. (Optional) Deploy to Firebase App Distribution / Google Play Internal Testing
 
+## Demo Mode Configuration
+
+When `DEMO_MODE=true` in `.env`:
+- All data is served from local mock data (no network calls)
+- Supabase client is not initialized
+- Map uses static placeholder coordinates
+- Payments are simulated (no Stripe calls)
+
+When `DEMO_MODE=false`:
+- Live Supabase, OpenRouteService, and Stripe integrations activate
+- Real API keys required in `.env`
+
 ## 11. Security
 
 - API keys stored in `.env` (never committed)

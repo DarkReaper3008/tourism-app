@@ -27,6 +27,9 @@ Users should be able to discover, explore, and book/pay through linked partner e
 | Enable booking/payment flow | 10% conversion from view to partner redirect/checkout |
 | Keep code maintainable and error-documented | <5 repeated bugs in first month |
 
+### Demo Mode (Current)
+The app runs in demo mode by default (`DEMO_MODE=true`). All listing data, map markers, and booking flows use mock placeholders. No live API calls are made. Switch to live mode by replacing the placeholder keys in `.env` with real provider credentials.
+
 ## 3. Target Users
 
 - **Tourists / travelers** searching for local experiences

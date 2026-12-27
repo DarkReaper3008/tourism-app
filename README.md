@@ -2,6 +2,8 @@
 
 A **$0-upfront** native Android app that aggregates tourism sectors: places to visit, stays, transport options, and activities. Users can discover destinations, get directions, book stays/activities, and pay via integrated payment portals linked to partner establishments.
 
+> 🧪 **Demo Mode:** The app currently runs in demo mode with placeholder data and no live API connections. Copy `.env.example` to `.env` and set `DEMO_MODE=true` to use mock data. Replace keys with real provider credentials when you're ready to go live.
+
 > 🚧 Replace `[YOUR-USERNAME]` and `[YOUR-REPO-NAME]` with your actual GitHub details.
 
 ## 🔗 GitHub
