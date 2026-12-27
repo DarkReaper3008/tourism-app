@@ -1,87 +1,108 @@
-# Tourism Aggregator — Android App
+# Travel Shield — Android App
 
-A **$0-upfront** native Android app that aggregates tourism sectors: places to visit, stays, transport options, and activities. Users can discover destinations, get directions, book stays/activities, and pay via integrated payment portals linked to partner establishments.
+A **$0-upfront, offline-first** native Android travel aggregator built with **Kotlin, Jetpack Compose, and Material 3**. The app covers the full travel lifecycle: discover destinations, book stays/transport/rentals, build itineraries, claim partner deals, manage bookings, and access a safety hub — all in **Demo Mode** with no live network calls and no required API keys.
 
-> 🧪 **Demo Mode:** The app currently runs in demo mode with placeholder data and no live API connections. Copy `.env.example` to `.env` and set `DEMO_MODE=true` to use mock data. Replace keys with real provider credentials when you're ready to go live.
-
-> 🚧 Replace `[YOUR-USERNAME]` and `[YOUR-REPO-NAME]` with your actual GitHub details.
-
-## 🔗 GitHub
-
-- **Repository:** https://github.com/DarkReaper3008/tourism-app
-- **Issues / Bug reports:** https://github.com/DarkReaper3008/tourism-app/issues
-- **Projects / Roadmap:** https://github.com/DarkReaper3008/tourism-app/projects
-
-## 📱 Tech Stack
-
-| Layer | Tool / Repo | Notes |
-|-------|-------------|-------|
-| Language | Kotlin | Official Android language |
-| UI | Jetpack Compose + Material 3 | Declarative UI, no XML |
-| Navigation | Navigation Compose | Type-safe screen routing |
-| Dependency Injection | Hilt (`google/hilt`) | Reduces boilerplate |
-| Local Database | Room (`androidx/room`) | Offline-first data |
-| Networking | Retrofit + Kotlinx Serialization | API calls & JSON |
-| Images | Coil (`coil-kt/coil`) | Image loading & caching |
-| Maps | OpenStreetMap + OSMDroid / MapLibre | Free alternative to Google Maps |
-| Directions | OpenRouteService / OSRM | Geocoding & routing |
-| Backend / Auth | Supabase (free tier) | Postgres, Auth, Storage |
-| Payments | Stripe / Stripe Connect | Per-transaction pricing, $0 monthly |
-| Error tracking | Sentry (free tier) | Optional crash reporting |
-| Docs / AI context | Context 7 (`upstash/context7`) | Up-to-date API docs for agents |
-
-## 📂 Folder Structure
-
-```
-/docs               # PRD, TRD, error logs, architecture decisions
-/src                # Android source code (Kotlin + Compose)
-  /main
-    /java/com/tourism/app
-      /ui           # Compose screens & components
-      /domain       # Use cases & business logic
-      /data         # Repositories, Room entities, Retrofit services
-      /di           # Hilt modules
-    /res            # Values, themes, icons
-.env.example        # Copy to .env and fill in secrets
-.gitignore          # Git ignore rules for Android
-```
-
-## 🚀 Getting Started
-
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/DarkReaper3008/tourism-app.git
-   cd [YOUR-REPO-NAME]
-   ```
-
-2. Copy environment template:
-   ```bash
-   copy .env.example .env
-   # Edit .env and add your API keys
-   ```
-
-3. Open in **Android Studio** (Hedgehog or newer recommended).
-
-4. Sync Gradle and run on an emulator or physical device.
-
-## 📜 Documentation
-
-- [Product Requirements Document (PRD)](./PRD.md)
-- [Technical Requirements Document (TRD)](./TRD.md)
-- [Known Errors & Fixes](./ERRORS.md)
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes (`git commit -m "feat: add ..."`)
-4. Push to the branch (`git push origin feature/your-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-MIT License — see [LICENSE](./LICENSE) for details.
+**GitHub:** https://github.com/DarkReaper3008/tourism-app
 
 ---
 
-**Disclaimer:** Replace all `[YOUR-USERNAME]` and `[YOUR-REPO-NAME]` placeholders with your actual GitHub details before publishing.
+## 🧪 Demo Mode
+
+The app runs entirely offline. All data is persisted locally via `SharedPreferences` and survives app restarts. No Supabase, Stripe, or OpenRouteService keys are required.
+
+- **Demo phone:** `+91 98765 43210`
+- **Demo OTP:** `472915`
+- **Demo destination:** Goa
+
+---
+
+## 📱 Tech Stack
+
+| Layer | Tool |
+|-------|------|
+| Language | Kotlin 2.0.21 |
+| UI | Jetpack Compose + Material 3 |
+| Navigation | Navigation Compose 2.8.5 |
+| Local storage | SharedPreferences + Gson |
+| Icons | Material Icons Extended (placeholder vectors) |
+| Build | AGP 8.7.3 + Gradle 8.10.2 |
+| minSdk / targetSdk | 24 / 35 |
+
+---
+
+## 🎨 Brand Palette
+
+| Token | Hex | Usage |
+|-------|-----|-------|
+| Navy | #0B2545 | Hero banners, logo backdrop |
+| Action Blue | #1A6FE8 | Primary buttons, active chips |
+| Action Blue Dark | #1254B3 | Pressed states |
+| Background | #F5F7FA | App background |
+| Card | #FFFFFF | Card surfaces |
+| Border | #E1E8F0 | Card borders |
+| Primary Text | #142133 | Headlines |
+| Secondary Text | #607085 | Captions |
+| Confirmed Badge | #E4F6EC / #1E8E5A | Confirmed status |
+| Rating Amber | #F5A623 | Rating stars |
+| Deal Red | #D93F3C | Deal codes, discounts |
+
+---
+
+## 🗺 Route Map (13 Screens)
+
+| Route | Screen | Bottom Nav |
+|-------|--------|------------|
+| `welcome` | Splash / Launch | Hidden |
+| `sign_up` | Create Account | Hidden |
+| `verify` | Verify Phone & Profile | Hidden |
+| `explore` | Search Your Destination | Visible |
+| `stay` | Book Your Stay | Hidden |
+| `transport` | Find Your Transport | Hidden |
+| `rent` | Vehicle Rentals | Hidden |
+| `places` | Explore Places & Activities | Hidden |
+| `itinerary` | Build Your Itinerary | Visible |
+| `deals` | Get Deals & Discounts | Visible |
+| `bookings` | Manage Your Bookings | Visible |
+| `trip_ready` | Enjoy Your Trip! | Hidden |
+| `safety` | Travel Shield Safety Hub | Visible |
+
+---
+
+## 🛠 Build & Run (Android Studio)
+
+This machine has no local JDK/Android SDK. Open the project in **Android Studio** (Hedgehog or newer) to compile and run:
+
+1. Clone: `git clone https://github.com/DarkReaper3008/tourism-app.git`
+2. Open `D:\opencode` (or cloned path) in Android Studio
+3. Sync Gradle and run on an emulator or physical device (API 24+)
+
+---
+
+## 🚀 CI/CD — Download Debug APK
+
+GitHub Actions builds a debug APK on every push/PR to `master` and on manual dispatch.
+
+1. Go to the **Actions** tab on GitHub
+2. Select the **Android CI** workflow run
+3. Download the **app-debug-apk** artifact
+4. Install `app-debug.apk` on any Android device (API 24+)
+
+**Workflow file:** `.github/workflows/android-ci.yml`
+
+---
+
+## 🛡️ Safety Principle
+
+> **Travel Shield is not a replacement for police, hospitals, emergency responders, insurance companies, or professional services.**
+
+Displayed prominently on the Safety Hub screen.
+
+---
+
+## 📄 License
+
+MIT License.
+
+---
+
+**Related:** [PRD.md](./PRD.md) | [TRD.md](./TRD.md) | [ERRORS.md](./ERRORS.md)
