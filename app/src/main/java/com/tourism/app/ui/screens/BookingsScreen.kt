@@ -4,19 +4,22 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabSelectedIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -74,14 +77,14 @@ fun BookingsScreen(
             indicator = { TabSelectedIndicator() }
         ) {
             Tab(
-                text = { Text("Upcoming", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                label = { Text("Upcoming", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                onClick = { selectedTab = "Upcoming" }
+                selected = selectedTab == "Upcoming",
+                onClick = { selectedTab = "Upcoming" },
+                text = { Text("Upcoming", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
             Tab(
-                text = { Text("Past", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                label = { Text("Past", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                onClick = { selectedTab = "Past" }
+                selected = selectedTab == "Past",
+                onClick = { selectedTab = "Past" },
+                text = { Text("Past", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
         }
         Spacer(Modifier.height(16.dp))
@@ -91,7 +94,7 @@ fun BookingsScreen(
         if (items.isEmpty()) {
             com.tourism.app.ui.components.PlaceholderNote(
                 emoji = if (selectedTab == "Upcoming") "📭" else "🗂️",
-                title = "No ${selectedTab.toLowerCase()} bookings",
+                title = "No ${selectedTab.lowercase()} bookings",
                 body = if (selectedTab == "Upcoming") "Book a stay, transport, or rental to see it here." else "Your past trips will appear here."
             )
         } else {
@@ -128,13 +131,13 @@ private fun BookingCard(
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = CenterVertically
                 ) {
                     Column(
                         modifier = Modifier.weight(1f)
                     ) {
                         Row(
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalAlignment = CenterVertically
                         ) {
                             Text(booking.emoji, fontSize = 16.sp)
                             Spacer(Modifier.width(8.dp))
@@ -144,7 +147,7 @@ private fun BookingCard(
                         Text(booking.subtitle, fontSize = 12.sp, color = TextSecondary)
                         Spacer(Modifier.height(6.dp))
                         Row(
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalAlignment = CenterVertically
                         ) {
                             StatusBadge(
                                 text = booking.status,
@@ -158,7 +161,7 @@ private fun BookingCard(
                     }
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text("₹${booking.price}", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                         Spacer(Modifier.height(8.dp))
@@ -175,7 +178,7 @@ private fun BookingCard(
                 }
             }
         }
-    )
+    }
 }
 
 /** Inline spacer helper. */

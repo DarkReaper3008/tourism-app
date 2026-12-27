@@ -7,20 +7,20 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.compose.popUpTo
 import com.tourism.app.data.DemoStateRepository
 import com.tourism.app.data.DemoData
 import com.tourism.app.ui.Routes
 import com.tourism.app.ui.components.TravelBottomNav
-import com.tourism.app.ui.components.TravelShieldTheme
+import com.tourism.app.ui.theme.TravelShieldTheme
 import com.tourism.app.ui.screens.BookingsScreen
 import com.tourism.app.ui.screens.DealsScreen
 import com.tourism.app.ui.screens.ExploreScreen
@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
 internal fun TravelShieldApp(repository: DemoStateRepository) {
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
 
     // Bottom navigation visibility: hide on onboarding/auth/closing screens
     val bottomNavRoutes = listOf(
@@ -68,6 +69,20 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry.route
 
+    fun show(message: String) {
+        coroutineScope.launch {
+            snackbarHostState.showSnackbar(
+                message = message,
+                duration = SnackbarDuration.Short
+            )
+        }
+    }
+
+    fun navigateAndPop(route: String, popUpToRoute: String) {
+        navController.popBackStack(popUpToRoute, inclusive = true)
+        navController.navigate(route)
+    }
+
     NavHost(
         navController = navController,
         startDestination = Routes.WELCOME
@@ -77,11 +92,8 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onGetStarted = { navController.navigate(Routes.SIGN_UP) },
                 onLogIn = {
                     repository.signUp(name = "Demo User", phone = DemoData.DEMO_PHONE)
-                    navController.navigate(Routes.EXPLORE)
-                    snackbarHostState.showSnackbar(
-                        message = "Welcome back, Demo User!",
-                        duration = SnackbarDuration.Short
-                    )
+                    navigateAndPop(Routes.EXPLORE, Routes.WELCOME)
+                    show("Welcome back, Demo User!")
                 }
             )
         }
@@ -93,7 +105,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 },
                 onLogIn = {
                     repository.signUp(name = "Demo User", phone = DemoData.DEMO_PHONE)
-                    navController.navigate(Routes.EXPLORE)
+                    navigateAndPop(Routes.EXPLORE, Routes.WELCOME)
                 },
                 onBack = { navController.popBackStack() }
             )
@@ -102,13 +114,8 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
             VerifyScreen(
                 onVerify = {
                     repository.verifyOtp()
-                    navController.navigate(Routes.EXPLORE) {
-                        popUpTo(Routes.WELCOME) { inclusive = true }
-                    }
-                    snackbarHostState.showSnackbar(
-                        message = "Phone verified. Welcome to Travel Shield!",
-                        duration = SnackbarDuration.Short
-                    )
+                    navigateAndPop(Routes.EXPLORE, Routes.WELCOME)
+                    show("Phone verified. Welcome to Travel Shield!")
                 },
                 onBack = { navController.popBackStack() }
             )
@@ -147,10 +154,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                         )
                     )
                     navController.navigate(Routes.TRANSPORT)
-                    snackbarHostState.showSnackbar(
-                        message = "Stay added to My Bookings (Confirmed).",
-                        duration = SnackbarDuration.Short
-                    )
+                    show("Stay added to My Bookings (Confirmed).")
                 },
                 onDeals = { navController.navigate(Routes.DEALS) },
                 onBack = { navController.popBackStack() },
@@ -181,10 +185,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                             }
                         )
                     )
-                    snackbarHostState.showSnackbar(
-                        message = "Transport added to My Bookings (Confirmed).",
-                        duration = SnackbarDuration.Short
-                    )
+                    show("Transport added to My Bookings (Confirmed).")
                 },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
@@ -211,10 +212,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                             emoji = vehicle.emoji
                         )
                     )
-                    snackbarHostState.showSnackbar(
-                        message = "Vehicle rental added to My Bookings (Confirmed).",
-                        duration = SnackbarDuration.Short
-                    )
+                    show("Vehicle rental added to My Bookings (Confirmed).")
                 },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
@@ -239,10 +237,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                             subtitle = place.category
                         )
                     )
-                    snackbarHostState.showSnackbar(
-                        message = "${place.name} added to Day 1 itinerary.",
-                        duration = SnackbarDuration.Short
-                    )
+                    show("${place.name} added to Day 1 itinerary.")
                 },
                 onBack = { navController.popBackStack() },
                 onNavigateBottomTab = { route ->
@@ -267,10 +262,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                             subtitle = "Custom addition"
                         )
                     )
-                    snackbarHostState.showSnackbar(
-                        message = "Activity added to itinerary.",
-                        duration = SnackbarDuration.Short
-                    )
+                    show("Activity added to itinerary.")
                 },
                 onTripReady = { navController.navigate(Routes.TRIP_READY) },
                 onBack = { navController.popBackStack() },
@@ -300,17 +292,11 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
         composable(route = Routes.BOOKINGS) {
             BookingsScreen(
                 onBookingTap = { booking ->
-                    snackbarHostState.showSnackbar(
-                        message = "${booking.title} — ${booking.status}",
-                        duration = SnackbarDuration.Short
-                    )
+                    show("${booking.title} — ${booking.status}")
                 },
                 onCancel = { id ->
                     repository.cancelBooking(id)
-                    snackbarHostState.showSnackbar(
-                        message = "Booking cancelled and moved to Past.",
-                        duration = SnackbarDuration.Short
-                    )
+                    show("Booking cancelled and moved to Past.")
                 },
                 onTripReady = { navController.navigate(Routes.TRIP_READY) },
                 onBack = { navController.popBackStack() },

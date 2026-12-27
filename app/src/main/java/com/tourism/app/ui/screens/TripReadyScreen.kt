@@ -17,6 +17,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterHorizontally
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -114,8 +116,8 @@ fun TripReadyScreen(
                 ) {
                     Column(
                         modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalAlignment = Alignment.CenterVertically
+                        horizontalAlignment = CenterHorizontally,
+                        verticalAlignment = CenterVertically
                     ) {
                         Text(emoji, fontSize = 20.sp)
                         Spacer(Modifier.height(4.dp))

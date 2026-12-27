@@ -168,7 +168,7 @@ class DemoStateRepository(private val context: Context) {
         prefs.edit().putString(key, json).apply()
     }
 
-    private fun <T> loadList(key: String, type: KClass<T>): List<T> {
+    private fun <T> loadList(key: String): List<T> {
         val json = prefs.getString(key, null) ?: return emptyList()
         return try {
             val listType = object : TypeToken<List<T>>() {}.type
@@ -258,17 +258,17 @@ class DemoStateRepository(private val context: Context) {
 
     companion object {
         val ItineraryItemSaver = listSaver<ItineraryItem, Any>(
-            save = { listOf(it.id, it.day, it.time, it.title, it.subtitle, it.completed) },
+            save = { listOf<Any>(it.id, it.day, it.time, it.title, it.subtitle, it.completed) },
             restore = { ItineraryItem(it[0] as String, it[1] as Int, it[2] as String, it[3] as String, it[4] as String, it[5] as Boolean) }
         )
 
         val BookingItemSaver = listSaver<BookingItem, Any>(
-            save = { listOf(it.id, it.title, it.subtitle, it.price, it.status, it.emoji, it.dateRange) },
+            save = { listOf<Any>(it.id, it.title, it.subtitle, it.price, it.status, it.emoji, it.dateRange) },
             restore = { BookingItem(it[0] as String, it[1] as String, it[2] as String, it[3] as Int, it[4] as String, it[5] as String, it[6] as? String) }
         )
 
         val DocItemSaver = listSaver<DocItem, Any>(
-            save = { listOf(it.title, it.subtitle, it.checked) },
+            save = { listOf<Any>(it.title, it.subtitle, it.checked) },
             restore = { DocItem(it[0] as String, it[1] as String, it[2] as Boolean) }
         )
     }

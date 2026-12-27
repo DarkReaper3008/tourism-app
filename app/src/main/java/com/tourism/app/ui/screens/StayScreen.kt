@@ -2,18 +2,25 @@ package com.tourism.app.ui.screens
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -60,11 +67,9 @@ fun StayScreen(
             subtitle = "Goa · 12 Oct - 15 Oct · 2 Travellers",
             onBack = onBack,
             action = {
-                androidx.compose.material3.IconButton(
-                    onClick = { filterOpen = !filterOpen }
-                ) {
-                    androidx.compose.material3.Icon(
-                        imageVector = androidx.compose.material.icons.Icons.Default.Tune,
+                IconButton(onClick = { filterOpen = !filterOpen }) {
+                    Icon(
+                        imageVector = Icons.Default.Tune,
                         contentDescription = "Filter",
                         tint = TextPrimary
                     )
@@ -127,7 +132,7 @@ fun StayScreen(
                 .clip(RoundedCornerShape(10.dp))
         ) {
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = CenterVertically
             ) {
                 Text("🧪", fontSize = 14.sp)
                 Spacer(Modifier.width(6.dp))
@@ -159,7 +164,7 @@ fun StayScreen(
                 Column {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text("🏷️", fontSize = 16.sp)
                         Spacer(Modifier.width(8.dp))
@@ -189,14 +194,14 @@ private fun StayCard(
         content = {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = CenterVertically
             ) {
                 Column(
                     modifier = Modifier.weight(1f),
                     horizontalAlignment = Alignment.Start
                 ) {
                     Row(
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text(stay.emoji, fontSize = 14.sp)
                         Spacer(Modifier.width(6.dp))
@@ -208,7 +213,7 @@ private fun StayCard(
                     Text(stay.location, fontSize = 12.sp, color = TextSecondary)
                     Spacer(Modifier.height(6.dp))
                     Row(
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         RatingRow(rating = stay.rating, reviews = stay.reviews, compact = true)
                         Spacer(Modifier.width(8.dp))
@@ -217,7 +222,7 @@ private fun StayCard(
                 }
                 Column(
                     horizontalAlignment = Alignment.End,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = CenterVertically
                 ) {
                     Text("₹${stay.pricePerNight * 3}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = DealRed)
                     Text("3 nights", fontSize = 10.sp, color = TextSecondary)
@@ -240,3 +245,5 @@ private fun StayCard(
 private fun Spacer(modifier: Modifier = Modifier) {
     androidx.compose.foundation.layout.Spacer(modifier)
 }
+
+
