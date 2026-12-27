@@ -36,7 +36,7 @@ import com.tourism.app.ui.theme.TextSecondary
 import com.tourism.app.ui.theme.Navy
 import com.tourism.app.ui.theme.ActionBlueSoft
 import com.tourism.app.ui.theme.RatingAmber
-import com.tourism.app.ui.theme.OceanBlueSoft
+import com.tourism.app.ui.theme.ActionBlueSoft
 
 @Composable
 fun ExploreScreen(

@@ -1,7 +1,9 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +19,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -80,22 +84,19 @@ fun TransportScreen(
             indicator = { TabSelectedIndicator() }
         ) {
             Tab(
-                text = { Text("Flights", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                icon = { /* no icon */ },
-                label = { Text("Flights", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                onClick = { selectedMode = "Flights" }
+                selected = selectedMode == "Flights",
+                onClick = { selectedMode = "Flights" },
+                text = { Text("Flights", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
             Tab(
-                text = { Text("Trains", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                icon = { /* no icon */ },
-                label = { Text("Trains", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                onClick = { selectedMode = "Trains" }
+                selected = selectedMode == "Trains",
+                onClick = { selectedMode = "Trains" },
+                text = { Text("Trains", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
             Tab(
-                text = { Text("Buses", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                icon = { /* no icon */ },
-                label = { Text("Buses", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                onClick = { selectedMode = "Buses" }
+                selected = selectedMode == "Buses",
+                onClick = { selectedMode = "Buses" },
+                text = { Text("Buses", fontSize = 13.sp, fontWeight = FontWeight.Medium) }
             )
         }
         Spacer(Modifier.height(16.dp))
@@ -109,7 +110,7 @@ fun TransportScreen(
                 .clip(RoundedCornerShape(10.dp))
         ) {
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = CenterVertically
             ) {
                 Text("💡", fontSize = 14.sp)
                 Spacer(Modifier.width(6.dp))
@@ -156,7 +157,7 @@ private fun TransportCard(
             Column {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = CenterVertically
                 ) {
                     Box(
                         modifier = Modifier
@@ -180,7 +181,7 @@ private fun TransportCard(
                     Spacer(Modifier.width(8.dp))
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text("₹${item.price}", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                         Text("Book now", fontSize = 10.sp, color = ActionBlue, fontWeight = FontWeight.Medium)
@@ -189,7 +190,7 @@ private fun TransportCard(
                 Spacer(Modifier.height(10.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(item.depart, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
@@ -208,7 +209,7 @@ private fun TransportCard(
                 Spacer(Modifier.height(8.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalAlignment = CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     InfoPill(text = "Non-stop", icon = "🔹")

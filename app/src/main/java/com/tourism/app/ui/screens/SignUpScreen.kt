@@ -33,7 +33,7 @@ import com.tourism.app.ui.theme.TextPrimary
 import com.tourism.app.ui.theme.TextSecondary
 import com.tourism.app.ui.theme.ConfirmedBg
 import com.tourism.app.ui.theme.ConfirmedText
-import com.tourism.app.ui.theme.OceanBlueSoft
+import com.tourism.app.ui.theme.ActionBlueSoft
 
 @Composable
 fun SignUpScreen(

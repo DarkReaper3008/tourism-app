@@ -20,26 +20,61 @@ class DemoStateRepository(private val context: Context) {
     private val gson = Gson()
 
     // ---------- Auth / Profile ----------
-    var isSignedUp by mutableStateOf(false)
-        private set
+    private val _isSignedUp = mutableStateOf(false)
+    var isSignedUp: Boolean
+        get() = _isSignedUp.value
+        private set(value) {
+            _isSignedUp.value = value
+            saveBoolean("isSignedUp", value)
+        }
 
-    var userName by mutableStateOf("")
-        private set
+    private val _userName = mutableStateOf("")
+    var userName: String
+        get() = _userName.value
+        private set(value) {
+            _userName.value = value
+            saveString("userName", value)
+        }
 
-    var userPhone by mutableStateOf("")
-        private set
+    private val _userPhone = mutableStateOf("")
+    var userPhone: String
+        get() = _userPhone.value
+        private set(value) {
+            _userPhone.value = value
+            saveString("userPhone", value)
+        }
 
-    var otpVerified by mutableStateOf(false)
-        private set
+    private val _otpVerified = mutableStateOf(false)
+    var otpVerified: Boolean
+        get() = _otpVerified.value
+        private set(value) {
+            _otpVerified.value = value
+            saveBoolean("otpVerified", value)
+        }
 
-    var profilePhotoAdded by mutableStateOf(false)
-        private set
+    private val _profilePhotoAdded = mutableStateOf(false)
+    var profilePhotoAdded: Boolean
+        get() = _profilePhotoAdded.value
+        private set(value) {
+            _profilePhotoAdded.value = value
+            saveBoolean("profilePhotoAdded", value)
+        }
 
-    var travelPreferencesAdded by mutableStateOf(false)
-        private set
+    private val _travelPreferencesAdded = mutableStateOf(false)
+    var travelPreferencesAdded: Boolean
+        get() = _travelPreferencesAdded.value
+        private set(value) {
+            _travelPreferencesAdded.value = value
+            saveBoolean("travelPreferencesAdded", value)
+        }
 
-    var locationSet by mutableStateOf(false)
-        private set
+    private val _locationSet = mutableStateOf(false)
+    var locationSet: Boolean
+        get() = _locationSet.value
+        private set(value) {
+            _locationSet.value = value
+            saveBoolean("locationSet", value)
+        }
 
     // ---------- Itinerary ----------
     val itineraryItems = mutableStateListOf<ItineraryItem>()
@@ -48,22 +83,47 @@ class DemoStateRepository(private val context: Context) {
     val bookings = mutableStateListOf<BookingItem>()
 
     // ---------- Deals ----------
-    val copiedDealCode = mutableStateOf<String?>(null)
+    private val _copiedDealCode = mutableStateOf<String?>(null)
+    var copiedDealCode: String?
+        get() = _copiedDealCode.value
+        private set(value) {
+            _copiedDealCode.value = value
+        }
 
     // ---------- Safety / Documents ----------
     val docChecklist = mutableStateListOf<DocItem>()
 
-    var emergencyContactName by mutableStateOf("")
-        private set
+    private val _emergencyContactName = mutableStateOf("")
+    var emergencyContactName: String
+        get() = _emergencyContactName.value
+        private set(value) {
+            _emergencyContactName.value = value
+            saveString("emergencyContactName", value)
+        }
 
-    var emergencyContactPhone by mutableStateOf("")
-        private set
+    private val _emergencyContactPhone = mutableStateOf("")
+    var emergencyContactPhone: String
+        get() = _emergencyContactPhone.value
+        private set(value) {
+            _emergencyContactPhone.value = value
+            saveString("emergencyContactPhone", value)
+        }
 
-    var emergencyContactRelation by mutableStateOf("")
-        private set
+    private val _emergencyContactRelation = mutableStateOf("")
+    var emergencyContactRelation: String
+        get() = _emergencyContactRelation.value
+        private set(value) {
+            _emergencyContactRelation.value = value
+            saveString("emergencyContactRelation", value)
+        }
 
-    var trustedContactSharing by mutableStateOf(false)
-        private set
+    private val _trustedContactSharing = mutableStateOf(false)
+    var trustedContactSharing: Boolean
+        get() = _trustedContactSharing.value
+        private set(value) {
+            _trustedContactSharing.value = value
+            saveBoolean("trustedContactSharing", value)
+        }
 
     init {
         loadAll()
@@ -124,29 +184,22 @@ class DemoStateRepository(private val context: Context) {
         userName = name
         userPhone = phone
         isSignedUp = true
-        saveString("userName", name)
-        saveString("userPhone", phone)
-        saveBoolean("isSignedUp", true)
     }
 
     fun verifyOtp() {
         otpVerified = true
-        saveBoolean("otpVerified", true)
     }
 
     fun toggleProfilePhoto(added: Boolean) {
         profilePhotoAdded = added
-        saveBoolean("profilePhotoAdded", added)
     }
 
     fun toggleTravelPreferences(added: Boolean) {
         travelPreferencesAdded = added
-        saveBoolean("travelPreferencesAdded", added)
     }
 
     fun toggleLocationSet(set: Boolean) {
         locationSet = set
-        saveBoolean("locationSet", set)
     }
 
     fun addItineraryItem(item: ItineraryItem) {
@@ -181,7 +234,7 @@ class DemoStateRepository(private val context: Context) {
     }
 
     fun copyDealCode(code: String) {
-        copiedDealCode.value = code
+        copiedDealCode = code
     }
 
     fun saveDocItem(index: Int, checked: Boolean) {
@@ -195,14 +248,10 @@ class DemoStateRepository(private val context: Context) {
         emergencyContactName = name
         emergencyContactPhone = phone
         emergencyContactRelation = relation
-        saveString("emergencyContactName", name)
-        saveString("emergencyContactPhone", phone)
-        saveString("emergencyContactRelation", relation)
     }
 
     fun toggleTrustedContactSharing(enabled: Boolean) {
         trustedContactSharing = enabled
-        saveBoolean("trustedContactSharing", enabled)
     }
 
     // ---------- Saver for Compose state restoration ----------

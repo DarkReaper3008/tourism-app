@@ -126,21 +126,21 @@ object DemoData {
     )
 
     val flights = listOf(
-        TransportItem("Flights", "IndiGo", "06:45", "08:20", "Non-stop · 1h 35m", 4999, 0xFF1A6FE8),
-        TransportItem("Flights", "Air India", "10:15", "12:00", "Non-stop · 1h 45m", 5800, 0xFFD93F3C),
-        TransportItem("Flights", "Vistara", "14:30", "16:10", "Non-stop · 1h 40m", 6200, 0xFF6B4FA3)
+        TransportItem("Flights", "IndiGo", "06:45", "08:20", "Non-stop · 1h 35m", 4999, 0xFF1A6FE8.toInt()),
+        TransportItem("Flights", "Air India", "10:15", "12:00", "Non-stop · 1h 45m", 5800, 0xFFD93F3C.toInt()),
+        TransportItem("Flights", "Vistara", "14:30", "16:10", "Non-stop · 1h 40m", 6200, 0xFF6B4FA3.toInt())
     )
 
     val trains = listOf(
-        TransportItem("Trains", "Rajdhani Express", "07:10", "13:40", "6h 30m", 1850, 0xFF1E8E5A),
-        TransportItem("Trains", "Shatabdi Express", "08:30", "14:15", "5h 45m", 1450, 0xFF1E8E5A),
-        TransportItem("Trains", "Intercity Express", "15:00", "21:20", "6h 20m", 1200, 0xFF1E8E5A)
+        TransportItem("Trains", "Rajdhani Express", "07:10", "13:40", "6h 30m", 1850, 0xFF1E8E5A.toInt()),
+        TransportItem("Trains", "Shatabdi Express", "08:30", "14:15", "5h 45m", 1450, 0xFF1E8E5A.toInt()),
+        TransportItem("Trains", "Intercity Express", "15:00", "21:20", "6h 20m", 1200, 0xFF1E8E5A.toInt())
     )
 
     val buses = listOf(
-        TransportItem("Buses", "Volvo Sleeper", "21:00", "06:30", "9h 30m", 1200, 0xFFF5A623),
-        TransportItem("Buses", "ABC Travels", "22:15", "07:45", "9h 30m", 950, 0xFFF5A623),
-        TransportItem("Buses", "RedBus Express", "23:00", "08:30", "9h 30m", 850, 0xFFF5A623)
+        TransportItem("Buses", "Volvo Sleeper", "21:00", "06:30", "9h 30m", 1200, 0xFFF5A623.toInt()),
+        TransportItem("Buses", "ABC Travels", "22:15", "07:45", "9h 30m", 950, 0xFFF5A623.toInt()),
+        TransportItem("Buses", "RedBus Express", "23:00", "08:30", "9h 30m", 850, 0xFFF5A623.toInt())
     )
 
     val vehicles = listOf(

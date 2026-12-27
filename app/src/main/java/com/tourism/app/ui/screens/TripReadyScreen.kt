@@ -1,7 +1,9 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,6 +12,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,6 +33,7 @@ import com.tourism.app.ui.theme.TextPrimary
 import com.tourism.app.ui.theme.TextSecondary
 import com.tourism.app.ui.theme.NavyDark
 import com.tourism.app.ui.theme.ActionBlueDark
+import com.tourism.app.ui.theme.ActionBlueSoft
 
 @Composable
 fun TripReadyScreen(
@@ -105,6 +110,7 @@ fun TripReadyScreen(
                         .height(56.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(ActionBlueSoft)
+                        .size(56.dp)
                 ) {
                     Column(
                         modifier = Modifier.fillMaxSize(),

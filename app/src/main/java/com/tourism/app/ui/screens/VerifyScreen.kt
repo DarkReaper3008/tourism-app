@@ -1,17 +1,27 @@
 package com.tourism.app.ui.screens
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -37,9 +47,8 @@ fun VerifyScreen(
     onBack: () -> Unit
 ) {
     var phone by rememberSaveable { mutableStateOf(DemoData.DEMO_PHONE) }
-    var otpDigits by rememberSaveable { mutableStateOf(List(6) { "" }) }
+    var otpDigits by rememberSaveable { mutableStateOf(listOf("", "", "", "", "", "")) }
     var secondsRemaining by remember { mutableStateOf(45) }
-    var timerStarted by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -72,15 +81,15 @@ fun VerifyScreen(
         // OTP input boxes
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             repeat(6) { index ->
                 Box(
                     modifier = Modifier
                         .size(48.dp)
-                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(12.dp))
                         .background(Color.White)
-                        .border(1.dp, if (otpDigits[index].isNotEmpty()) ActionBlue else BorderSoft, androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
+                        .border(1.dp, if (otpDigits[index].isNotEmpty()) ActionBlue else BorderSoft, RoundedCornerShape(12.dp))
                 ) {
                     Text(
                         text = otpDigits[index],
@@ -97,15 +106,14 @@ fun VerifyScreen(
         // Resend OTP timer
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = CenterVertically
         ) {
             Text(
                 text = "Resend OTP in ${secondsRemaining}s",
                 fontSize = 12.sp,
                 color = if (secondsRemaining > 0) TextSecondary else ActionBlue,
-                fontWeight = if (secondsRemaining > 0) FontWeight.Normal else FontWeight.Bold,
-                modifier = if (secondsRemaining > 0) Modifier else Modifier.clickable { /* resend simulated */ }
+                fontWeight = if (secondsRemaining > 0) FontWeight.Normal else FontWeight.Bold
             )
         }
         Spacer(Modifier.height(24.dp))
@@ -131,7 +139,7 @@ fun VerifyScreen(
                     Spacer(Modifier.height(10.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         CheckboxRow(
                             label = "Add profile photo",
@@ -154,7 +162,7 @@ fun VerifyScreen(
                     Spacer(Modifier.height(12.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = CenterVertically
                     ) {
                         Text("Traveler", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = TextPrimary)
                         Spacer(Modifier.width(8.dp))
@@ -179,12 +187,12 @@ private fun CheckboxRow(
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = CenterVertically
     ) {
-        androidx.compose.material3.Checkbox(
+        Checkbox(
             checked = checked,
             onCheckedChange = { onCheckedChange(it) },
-            colors = androidx.compose.material3.CheckboxDefaults.colors(
+            colors = CheckboxDefaults.colors(
                 checkedColor = ActionBlue,
                 uncheckedColor = BorderSoft
             )

@@ -45,14 +45,13 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.tourism.app.ui.theme.ChipGrey
-import com.tourism.app.ui.theme.Divider
-import com.tourism.app.ui.theme.OceanBlue
-import com.tourism.app.ui.theme.OceanBlueSoft
-import com.tourism.app.ui.theme.Orange
-import com.tourism.app.ui.theme.SuccessGreen
-import com.tourism.app.ui.theme.TextDark
-import com.tourism.app.ui.theme.TextMuted
+import com.tourism.app.ui.theme.ActionBlue
+import com.tourism.app.ui.theme.ActionBlueSoft
+import com.tourism.app.ui.theme.BorderSoft
+import com.tourism.app.ui.theme.ConfirmedText
+import com.tourism.app.ui.theme.DealRed
+import com.tourism.app.ui.theme.TextPrimary
+import com.tourism.app.ui.theme.TextSecondary
 
 /** Full-width rounded primary button used across the flow. */
 @Composable
@@ -70,7 +69,7 @@ fun PrimaryButton(
             .height(50.dp),
         shape = RoundedCornerShape(14.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = OceanBlue,
+            containerColor = ActionBlue,
             contentColor = Color.White
         )
     ) {
@@ -115,15 +114,15 @@ fun TSTopBar(
     ) {
         if (onBack != null) {
             IconButton(onClick = onBack) {
-                Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextDark)
+                Icon(Icons.Default.ArrowBack, contentDescription = "Back", tint = TextPrimary)
             }
         } else {
             Spacer(Modifier.width(8.dp))
         }
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 19.sp, fontWeight = FontWeight.Bold, color = TextDark)
+            Text(title, fontSize = 19.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
             if (subtitle != null) {
-                Text(subtitle, fontSize = 12.sp, color = TextMuted)
+                Text(subtitle, fontSize = 12.sp, color = TextSecondary)
             }
         }
         if (action != null) action()
@@ -140,12 +139,12 @@ fun SectionHeader(title: String, action: String? = null, onAction: (() -> Unit)?
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextDark)
+        Text(title, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
         if (action != null) {
             Text(
                 action,
                 fontSize = 12.sp,
-                color = OceanBlue,
+                color = ActionBlue,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.clickable { onAction?.invoke() }
             )
@@ -160,8 +159,8 @@ fun PillChip(
     selected: Boolean = false,
     onClick: () -> Unit = {}
 ) {
-    val bg = if (selected) OceanBlue else ChipGrey
-    val fg = if (selected) Color.White else TextDark
+    val bg = if (selected) ActionBlue else ActionBlueSoft
+    val fg = if (selected) Color.White else TextPrimary
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(20.dp))
@@ -206,15 +205,15 @@ fun TSSearchBar(
                 .fillMaxWidth()
                 .height(48.dp)
                 .clip(shape)
-                .background(ChipGrey)
+                .background(ActionBlueSoft)
                 .clickable { onClick() }
                 .padding(horizontal = 14.dp),
             contentAlignment = Alignment.CenterStart
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Search, null, tint = TextMuted, modifier = Modifier.size(20.dp))
+                Icon(Icons.Default.Search, null, tint = TextSecondary, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(value.ifEmpty { placeholder }, fontSize = 13.sp, color = TextMuted)
+                Text(value.ifEmpty { placeholder }, fontSize = 13.sp, color = TextSecondary)
             }
             if (trailingIcon != null) {
                 Box(Modifier.align(Alignment.CenterEnd)) { trailingIcon() }
@@ -224,19 +223,19 @@ fun TSSearchBar(
         OutlinedTextField(
             value = value,
             onValueChange = { onValueChange?.invoke(it) },
-            placeholder = { Text(placeholder, fontSize = 13.sp, color = TextMuted) },
+            placeholder = { Text(placeholder, fontSize = 13.sp, color = TextSecondary) },
             leadingIcon = {
-                Icon(Icons.Default.Search, null, tint = TextMuted, modifier = Modifier.size(20.dp))
+                Icon(Icons.Default.Search, null, tint = TextSecondary, modifier = Modifier.size(20.dp))
             },
             trailingIcon = trailingIcon,
             singleLine = true,
             shape = shape,
             modifier = modifier.fillMaxWidth(),
             colors = OutlinedTextFieldDefaults.colors(
-                unfocusedContainerColor = ChipGrey,
+                unfocusedContainerColor = ActionBlueSoft,
                 focusedContainerColor = Color.White,
-                unfocusedBorderColor = Divider,
-                focusedBorderColor = OceanBlue
+                unfocusedBorderColor = BorderSoft,
+                focusedBorderColor = ActionBlue
             )
         )
     }
@@ -253,12 +252,12 @@ fun TSInput(
     isPassword: Boolean = false
 ) {
     Column(Modifier.fillMaxWidth()) {
-        Text(label, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextMuted)
+        Text(label, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = TextSecondary)
         Spacer(Modifier.height(4.dp))
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
-            placeholder = { Text(placeholder, fontSize = 13.sp, color = TextMuted) },
+            placeholder = { Text(placeholder, fontSize = 13.sp, color = TextSecondary) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
             shape = RoundedCornerShape(12.dp),
@@ -266,8 +265,8 @@ fun TSInput(
             colors = OutlinedTextFieldDefaults.colors(
                 unfocusedContainerColor = Color.White,
                 focusedContainerColor = Color.White,
-                unfocusedBorderColor = Divider,
-                focusedBorderColor = OceanBlue
+                unfocusedBorderColor = BorderSoft,
+                focusedBorderColor = ActionBlue
             )
         )
     }
@@ -300,7 +299,7 @@ fun RatingRow(rating: Double, reviews: Int? = null, compact: Boolean = false) {
         Text(
             text = if (reviews != null) "$rating ($reviews reviews)" else "$rating",
             fontSize = if (compact) 11.sp else 12.sp,
-            color = TextDark,
+            color = TextPrimary,
             fontWeight = FontWeight.Medium
         )
     }
@@ -308,7 +307,7 @@ fun RatingRow(rating: Double, reviews: Int? = null, compact: Boolean = false) {
 
 /** Small status pill (e.g. "Confirmed"). */
 @Composable
-fun StatusBadge(text: String, color: Color = SuccessGreen) {
+fun StatusBadge(text: String, color: Color = ConfirmedText) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
@@ -325,7 +324,7 @@ fun DiscountBadge(text: String) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
-            .background(Orange)
+            .background(DealRed)
             .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {
         Text(text, fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.Bold)
@@ -347,13 +346,13 @@ fun MenuRow(text: String, icon: String? = null, onClick: () -> Unit = {}) {
                 modifier = Modifier
                     .size(30.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(OceanBlueSoft),
+                    .background(ActionBlueSoft),
                 contentAlignment = Alignment.Center
             ) { Text(icon, fontSize = 14.sp) }
             Spacer(Modifier.width(10.dp))
         }
-        Text(text, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = TextDark, modifier = Modifier.weight(1f))
-        Icon(Icons.Default.ChevronRight, null, tint = TextMuted, modifier = Modifier.size(18.dp))
+        Text(text, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = TextPrimary, modifier = Modifier.weight(1f))
+        Icon(Icons.Default.ChevronRight, null, tint = TextSecondary, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -380,12 +379,12 @@ fun InfoPill(text: String, icon: String? = null) {
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(OceanBlueSoft)
+            .background(ActionBlueSoft)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) { Text(icon, fontSize = 12.sp); Spacer(Modifier.width(4.dp)) }
-        Text(text, fontSize = 11.sp, color = OceanBlue, fontWeight = FontWeight.Medium)
+        Text(text, fontSize = 11.sp, color = ActionBlue, fontWeight = FontWeight.Medium)
     }
 }
 
@@ -400,9 +399,9 @@ fun PlaceholderNote(emoji: String, title: String, body: String) {
     ) {
         Text(emoji, fontSize = 34.sp)
         Spacer(Modifier.height(8.dp))
-        Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextDark)
+        Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
         Spacer(Modifier.height(4.dp))
-        Text(body, fontSize = 12.sp, color = TextMuted, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Text(body, fontSize = 12.sp, color = TextSecondary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
