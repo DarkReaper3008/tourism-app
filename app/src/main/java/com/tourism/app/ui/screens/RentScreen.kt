@@ -1,5 +1,6 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,7 +14,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
-import androidx.compose.material3.TabSelectedIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -68,17 +68,16 @@ fun RentScreen(
 
         TabRow(
             selectedTabIndex = if (selectedCategory == "Bike") 0 else 1,
-            modifier = Modifier.fillMaxWidth(),
-            indicator = { androidx.compose.material3.TabSelectedIndicator() }
+            modifier = Modifier.fillMaxWidth()
         ) {
             Tab(
+                selected = selectedCategory == "Bike",
                 text = { Text("Bikes & Scooters", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                label = { Text("Bikes & Scooters", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
                 onClick = { selectedCategoryState.value = "Bike" }
             )
             Tab(
+                selected = selectedCategory == "Car",
                 text = { Text("Cars", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                label = { Text("Cars", fontSize = 13.sp, fontWeight = FontWeight.Medium) },
                 onClick = { selectedCategoryState.value = "Car" }
             )
         }
@@ -139,7 +138,7 @@ private fun VehicleCard(
                     }
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = CenterVertically
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text("₹${vehicle.pricePerDay} / day", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                         Text("3 days = ₹${vehicle.pricePerDay * 3}", fontSize = 11.sp, color = TextSecondary)
@@ -153,7 +152,7 @@ private fun VehicleCard(
                 }
             }
         }
-    }
+    )
 }
 
 @Composable
@@ -174,7 +173,7 @@ private fun InfoCard(title: String, body: String, icon: String) {
                 Text(body, fontSize = 12.sp, color = TextSecondary)
             }
         }
-    }
+    )
 }
 
 @Composable

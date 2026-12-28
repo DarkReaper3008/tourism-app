@@ -23,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -71,11 +72,7 @@ fun StayScreen(
             onBack = onBack,
             action = {
                 IconButton(onClick = { filterOpenState.value = !filterOpenState.value }) {
-                    Icon(
-                        imageVector = Icons.Default.Tune,
-                        contentDescription = "Filter",
-                        tint = TextPrimary
-                    )
+                    Text(text = "⚙️", fontSize = 18.sp)
                 }
             }
         )
@@ -219,7 +216,7 @@ private fun StayCard(
                 }
                 Column(
                     horizontalAlignment = Alignment.End,
-                    verticalAlignment = CenterVertically
+                    verticalArrangement = Arrangement.Center
                 ) {
                     Text("₹${stay.pricePerNight * 3}", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = DealRed)
                     Text("3 nights", fontSize = 10.sp, color = TextSecondary)
@@ -232,7 +229,7 @@ private fun StayCard(
                 }
             }
         }
-    }
+    )
 }
 
 @Composable

@@ -1,13 +1,17 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Switch
@@ -21,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -131,9 +136,9 @@ fun SafetyScreen(
                             checked = trustedSharing,
                             onCheckedChange = { trustedSharingState.value = it },
                             colors = SwitchDefaults.colors(
-                                checkedColor = ActionBlue,
+                                checkedTrackColor = ActionBlue,
                                 checkedThumbColor = Color.White,
-                                uncheckedColor = BorderSoft
+                                uncheckedTrackColor = BorderSoft
                             )
                         )
                     }
@@ -173,10 +178,10 @@ fun SafetyScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            AssistanceChip(label = "Police", icon = "👮")
-            AssistanceChip(label = "Ambulance", icon = "🚑")
-            AssistanceChip(label = "Fire", icon = "🔥")
-            AssistanceChip(label = "Tourist Help", icon = "📞")
+            AssistanceChip(label = "Police", icon = "👮", modifier = Modifier.weight(1f))
+            AssistanceChip(label = "Ambulance", icon = "🚑", modifier = Modifier.weight(1f))
+            AssistanceChip(label = "Fire", icon = "🔥", modifier = Modifier.weight(1f))
+            AssistanceChip(label = "Tourist Help", icon = "📞", modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(12.dp))
 
@@ -316,10 +321,9 @@ private fun AlertCard(title: String, message: String, type: String) {
 }
 
 @Composable
-private fun AssistanceChip(label: String, icon: String) {
+private fun AssistanceChip(label: String, icon: String, modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
-            .weight(1f)
+        modifier = modifier
             .height(44.dp)
             .clip(RoundedCornerShape(10.dp))
             .background(Color.White)

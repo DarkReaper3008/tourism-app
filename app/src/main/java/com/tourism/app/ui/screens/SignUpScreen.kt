@@ -1,5 +1,6 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,7 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardType
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
@@ -114,13 +115,11 @@ fun SignUpScreen(
                 placeholder = { Text("Create password", fontSize = 13.sp, color = TextSecondary) },
                 trailingIcon = {
                     IconButton(onClick = { passwordVisibleState.value = !passwordVisibleState.value }) {
-                        Icon(
-                            imageVector = if (passwordVisibleState.value)
-                                Icons.Default.VisibilityOff
-                            else
-                                Icons.Default.Visibility,
-                            contentDescription = "Toggle password visibility",
-                            tint = TextSecondary
+                        Text(
+                            text = if (passwordVisibleState.value) "Hide" else "Show",
+                            fontSize = 11.sp,
+                            color = ActionBlue,
+                            fontWeight = FontWeight.Medium
                         )
                     }
                 },

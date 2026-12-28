@@ -6,7 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.LocalContentAlpha
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -69,11 +69,7 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
         }
     }
 
-    val currentRouteState = remember { mutableStateOf(Routes.WELCOME) }
-    LaunchedEffect(navController) {
-        currentRouteState.value = navController.currentBackStackEntry.route
-    }
-    val currentRoute = currentRouteState.value
+    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route ?: Routes.WELCOME
 
     NavHost(
         navController = navController,
@@ -244,7 +240,8 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onNavigateBottomTab = { route ->
                     if (route != Routes.ITINERARY) navController.navigate(route)
                 },
-                currentRoute = Routes.ITINERARY
+                currentRoute = Routes.ITINERARY,
+                itineraryItems = repository.itineraryItems
             )
         }
         composable(route = Routes.DEALS) {
@@ -270,7 +267,8 @@ internal fun TravelShieldApp(repository: DemoStateRepository) {
                 onNavigateBottomTab = { route ->
                     if (route != Routes.BOOKINGS) navController.navigate(route)
                 },
-                currentRoute = Routes.BOOKINGS
+                currentRoute = Routes.BOOKINGS,
+                bookings = repository.bookings
             )
         }
         composable(route = Routes.TRIP_READY) {

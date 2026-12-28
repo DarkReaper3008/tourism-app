@@ -3,6 +3,7 @@ package com.tourism.app.ui.screens
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -85,7 +87,7 @@ fun DealsScreen(
             DealCard(
                 deal = deal,
                 onCopyCode = { code ->
-                    clipboard.setText(ClipData.newPlainText("deal_code", code))
+                    clipboard.setPrimaryClip(ClipData.newPlainText("deal_code", code))
                 }
             )
         }
@@ -148,7 +150,7 @@ private fun DealCard(
                     }
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text(deal.code, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = DealRed)
                         Spacer(Modifier.height(4.dp))
@@ -174,13 +176,13 @@ private fun DealCard(
                 }
             }
         }
-    }
+    )
 }
 
 @Composable
 private fun DiscountBadgeInline(text: String) {
     androidx.compose.foundation.layout.Box(
-        modifier = androidx.compose.foundation.layout.Modifier
+        modifier = Modifier
             .clip(RoundedCornerShape(6.dp))
             .background(DealRed)
             .padding(horizontal = 6.dp, vertical = 2.dp)

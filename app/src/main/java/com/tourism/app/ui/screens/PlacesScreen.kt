@@ -1,5 +1,6 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -122,7 +123,7 @@ private fun PlaceCard(
                     }
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = CenterVertically
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text(place.price, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
                         Spacer(Modifier.height(8.dp))
@@ -144,7 +145,7 @@ private fun PlaceCard(
                 }
             }
         }
-    }
+    )
 }
 
 @Composable

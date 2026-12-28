@@ -10,12 +10,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
-import androidx.compose.material3.TabSelectedIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -82,8 +82,7 @@ fun TransportScreen(
                 "Trains" -> 1
                 else -> 2
             },
-            modifier = Modifier.fillMaxWidth(),
-            indicator = { TabSelectedIndicator() }
+            modifier = Modifier.fillMaxWidth()
         ) {
             Tab(
                 selected = selectedMode == "Flights",
@@ -180,7 +179,7 @@ private fun TransportCard(
                     Spacer(Modifier.width(8.dp))
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = CenterVertically
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text("₹${item.price}", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                         Text("Book now", fontSize = 10.sp, color = ActionBlue, fontWeight = FontWeight.Medium)
@@ -218,7 +217,7 @@ private fun TransportCard(
                 }
             }
         }
-    }
+    )
 }
 
 @Composable

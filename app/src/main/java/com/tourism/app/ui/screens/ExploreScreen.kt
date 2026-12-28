@@ -1,6 +1,7 @@
 package com.tourism.app.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,6 +18,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -156,7 +158,7 @@ fun ExploreScreen(
                     Column(
                         modifier = Modifier.fillMaxSize(),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text(emoji, fontSize = 20.sp)
                         Spacer(Modifier.height(4.dp))
@@ -184,7 +186,7 @@ fun ExploreScreen(
                     Column(
                         modifier = Modifier.fillMaxSize(),
                         horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text(dest.emoji, fontSize = 28.sp)
                         Spacer(Modifier.height(6.dp))
@@ -203,18 +205,17 @@ fun ExploreScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            QuickAccessChip(label = "Exclusive Deals", emoji = "🏷️", onClick = onDeals)
-            QuickAccessChip(label = "My Bookings", emoji = "✈️", onClick = onBookings)
-            QuickAccessChip(label = "Safety Hub", emoji = "🛡️", onClick = onSafety)
+            QuickAccessChip(label = "Exclusive Deals", emoji = "🏷️", onClick = onDeals, modifier = Modifier.weight(1f))
+            QuickAccessChip(label = "My Bookings", emoji = "✈️", onClick = onBookings, modifier = Modifier.weight(1f))
+            QuickAccessChip(label = "Safety Hub", emoji = "🛡️", onClick = onSafety, modifier = Modifier.weight(1f))
         }
     }
 }
 
 @Composable
-private fun QuickAccessChip(label: String, emoji: String, onClick: () -> Unit) {
+private fun QuickAccessChip(label: String, emoji: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier
-            .weight(1f)
+        modifier = modifier
             .height(56.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(Color.White)

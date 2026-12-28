@@ -263,8 +263,8 @@ class DemoStateRepository(private val context: Context) {
         )
 
         val BookingItemSaver = listSaver<BookingItem, Any>(
-            save = { listOf<Any>(it.id, it.title, it.subtitle, it.price, it.status, it.emoji, it.dateRange) },
-            restore = { BookingItem(it[0] as String, it[1] as String, it[2] as String, it[3] as Int, it[4] as String, it[5] as String, it[6] as? String) }
+            save = { listOf<Any>(it.id, it.title, it.subtitle, it.price, it.status, it.emoji, it.dateRange ?: "") },
+            restore = { BookingItem(it[0] as String, it[1] as String, it[2] as String, it[3] as Int, it[4] as String, it[5] as String, (it[6] as? String)?.ifEmpty { null }) }
         )
 
         val DocItemSaver = listSaver<DocItem, Any>(

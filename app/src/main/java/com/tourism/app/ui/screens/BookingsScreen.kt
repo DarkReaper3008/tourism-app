@@ -1,5 +1,6 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
-import androidx.compose.material3.TabSelectedIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -49,13 +49,14 @@ fun BookingsScreen(
     onTripReady: () -> Unit,
     onBack: () -> Unit,
     onNavigateBottomTab: (String) -> Unit,
-    currentRoute: String
+    currentRoute: String,
+    bookings: List<com.tourism.app.data.BookingItem> = emptyList()
 ) {
     val selectedTabState = rememberSaveable { mutableStateOf("Upcoming") }
     val selectedTab = selectedTabState.value
 
-    val upcoming = DemoData.bookings.filter { it.status == "Confirmed" }
-    val past = DemoData.bookings.filter { it.status != "Confirmed" }
+    val upcoming = bookings.filter { it.status == "Confirmed" }
+    val past = bookings.filter { it.status != "Confirmed" }
 
     Column(
         modifier = Modifier
@@ -73,8 +74,7 @@ fun BookingsScreen(
 
         TabRow(
             selectedTabIndex = if (selectedTab == "Upcoming") 0 else 1,
-            modifier = Modifier.fillMaxWidth(),
-            indicator = { TabSelectedIndicator() }
+            modifier = Modifier.fillMaxWidth()
         ) {
             Tab(
                 selected = selectedTab == "Upcoming",
@@ -160,7 +160,7 @@ private fun BookingCard(
                     }
                     Column(
                         horizontalAlignment = Alignment.End,
-                        verticalAlignment = CenterVertically
+                        verticalArrangement = Arrangement.Center
                     ) {
                         Text("₹${booking.price}", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = TextPrimary)
                         Spacer(Modifier.height(8.dp))
@@ -175,7 +175,7 @@ private fun BookingCard(
                 }
             }
         }
-    }
+    )
 }
 
 @Composable

@@ -1,7 +1,9 @@
 package com.tourism.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,10 +12,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Text
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
-import androidx.compose.material3.TabSelectedIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,7 +51,8 @@ fun ItineraryScreen(
     onTripReady: () -> Unit,
     onBack: () -> Unit,
     onNavigateBottomTab: (String) -> Unit,
-    currentRoute: String
+    currentRoute: String,
+    itineraryItems: List<com.tourism.app.data.ItineraryItem> = emptyList()
 ) {
     val selectedDayState = rememberSaveable { mutableStateOf(1) }
     val selectedDay = selectedDayState.value
@@ -59,7 +63,7 @@ fun ItineraryScreen(
         Pair(3, "Day 3")
     )
 
-    val activitiesForDay = DemoData.itineraryItems.filter { it.day == selectedDay }
+    val activitiesForDay = itineraryItems.filter { it.day == selectedDay }
 
     Column(
         modifier = Modifier
@@ -74,7 +78,7 @@ fun ItineraryScreen(
             action = {
                 androidx.compose.material3.IconButton(onClick = { /* share */ }) {
                     androidx.compose.material3.Icon(
-                        imageVector = androidx.compose.material.icons.Icons.Default.Share,
+                        imageVector = Icons.Default.Share,
                         contentDescription = "Share itinerary",
                         tint = TextPrimary
                     )
@@ -86,13 +90,12 @@ fun ItineraryScreen(
 
         TabRow(
             selectedTabIndex = selectedDay - 1,
-            modifier = Modifier.fillMaxWidth(),
-            indicator = { TabSelectedIndicator() }
+            modifier = Modifier.fillMaxWidth()
         ) {
             dayItems.forEach { (dayNum, label) ->
                 Tab(
+                    selected = selectedDay == dayNum,
                     text = { Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium) },
-                    label = { Text(label, fontSize = 13.sp, fontWeight = FontWeight.Medium) },
                     onClick = { selectedDayState.value = dayNum }
                 )
             }
@@ -145,7 +148,7 @@ fun ItineraryScreen(
                     )
                 }
             }
-        }
+        )
         Spacer(Modifier.height(16.dp))
 
         PrimaryButton(
@@ -185,7 +188,7 @@ private fun TimelineItem(
                     .width(2.dp)
                     .height(32.dp)
                     .background(BorderSoft)
-                    .align(Alignment.CenterHorizontally)
+                    .align(Alignment.CenterVertically)
             ) { }
             Column(
                 modifier = Modifier.weight(1f)
